@@ -1,0 +1,36 @@
+/* Tokens de ChurchTeams. Los mismos nombres viven en mobile/src/design/tokens.js */
+:root {
+  --ink: #17181F;
+  --ink-hover: #23252F;
+  --blue: #1F6FB8;
+  --blue-dark: #175A98;
+  --blue-light: #5BA3E6;
+  --red: #B3262E;
+  --red-light: #E5646B;
+  --ocre: #B7791F;
+  --ocre-text: #7A4E0A;
+  --ocre-light: #E3B04B;
+
+  /* Nombres que ya usaba el producto, ahora con la paleta nueva */
+  --primary: var(--blue);
+  --primary-hover: var(--blue-dark);
+  --bg-main: #F4F6F9;
+  --bg-sidebar: var(--ink);
+  --text-main: #1D2230;
+  --text-muted: #566075;
+  --border: #DDE2EA;
+
+  --sidebar-width: 232px;
+  --header-height: 64px;
+
+  --font-title: 'Zilla Slab', Georgia, serif;
+  --font-text: 'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Una sola familia de curvas ease-out */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-ui: 150ms;
+  --dur-row: 200ms;
+  --dur-stitch: 420ms;
+  --dur-section: 560ms;
+}

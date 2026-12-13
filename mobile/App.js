@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Alert, Platform, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, Modal } from 'react-native';
+import { StyleSheet, View, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Alert, Platform, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, Modal } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFonts } from 'expo-font';
+import Text from './src/design/Text';
+import { Band, Stitch, StatusChip, TeamTile } from './src/design/Stitches';
+import { PALETTE, stitchKind } from './src/design/motifs';
+import { fonts } from './src/design/tokens';
 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Calendar, Users, Bell, LogOut, MapPin, Clock, CheckCircle, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Music, FileText, Play, ExternalLink, Megaphone, Info, AlertTriangle, Settings, X, MinusCircle, ClipboardList, MessageCircle } from 'lucide-react-native';
@@ -442,7 +447,20 @@ const LoginScreen = ({ t }) => {
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.loginContainer}>
-          <Calendar size={64} color="#007bff" style={{ marginBottom: 20 }} />
+          <Calendar size={64} color="#1F6FB8" style={{ marginBottom: 20 }} />
+          <View style={{ marginBottom: 20 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Band
+              size={4}
+              gap={8}
+              items={[
+                { motif: 'soare', color: PALETTE.red },
+                { motif: 'rombo', color: PALETTE.blue },
+                { motif: 'flor', color: PALETTE.ocre },
+                { motif: 'brad', color: PALETTE.red },
+                { motif: 'marco', color: PALETTE.blue },
+              ]}
+            />
+          </View>
           <Text style={styles.loginTitle}>{t('loginTitle')}</Text>
           <Text style={styles.loginSubtitle}>{t('loginSubtitle')}</Text>
 
@@ -587,7 +605,7 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>{t('settingsTitle')}</Text>
             <TouchableOpacity onPress={onClose}>
-              <X size={24} color="#64748b" />
+              <X size={24} color="#566075" />
             </TouchableOpacity>
           </View>
 
@@ -603,15 +621,15 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
                     paddingVertical: 12,
                     borderRadius: 12,
                     alignItems: 'center',
-                    backgroundColor: language === lang ? '#eff6ff' : '#f8fafc',
+                    backgroundColor: language === lang ? '#E3EEF9' : '#F7F9FC',
                     borderWidth: 1,
-                    borderColor: language === lang ? '#007bff' : '#e2e8f0'
+                    borderColor: language === lang ? '#1F6FB8' : '#DDE2EA'
                   }}
                 >
                   <Text style={{
                     fontSize: 14,
                     fontWeight: '700',
-                    color: language === lang ? '#007bff' : '#64748b',
+                    color: language === lang ? '#1F6FB8' : '#566075',
                     textTransform: 'uppercase'
                   }}>
                     {lang}
@@ -633,7 +651,7 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
                     style={styles.inputSmall}
                     onPress={() => setPickerMode('start')}
                   >
-                    <Text style={{ color: startDate ? '#1e293b' : '#94a3b8' }}>
+                    <Text style={{ color: startDate ? '#1D2230' : '#6B7588' }}>
                       {startDate || 'YYYY-MM-DD'}
                     </Text>
                   </TouchableOpacity>
@@ -646,7 +664,7 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
                     style={styles.inputSmall}
                     onPress={() => setPickerMode('end')}
                   >
-                    <Text style={{ color: endDate ? '#1e293b' : '#94a3b8' }}>
+                    <Text style={{ color: endDate ? '#1D2230' : '#6B7588' }}>
                       {endDate || 'YYYY-MM-DD'}
                     </Text>
                   </TouchableOpacity>
@@ -685,7 +703,7 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
                     {block.reason ? <Text style={styles.blockoutReason}>{block.reason}</Text> : null}
                   </View>
                   <TouchableOpacity onPress={() => onRemoveBlockout(block)}>
-                    <MinusCircle size={20} color="#ef4444" />
+                    <MinusCircle size={20} color="#B3262E" />
                   </TouchableOpacity>
                 </View>
               ))}
@@ -716,7 +734,7 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { height: 'auto', maxHeight: '70%', justifyContent: 'flex-start' }]}>
             <Text style={styles.modalTitle}>{t('deleteAccountPasswordTitle')}</Text>
-            <Text style={{ fontSize: 14, color: '#64748b', marginBottom: 16 }}>
+            <Text style={{ fontSize: 14, color: '#566075', marginBottom: 16 }}>
               {t('deleteAccountPasswordMessage')}
             </Text>
             <TextInput
@@ -731,11 +749,11 @@ const SettingsModal = ({ visible, onClose, user, blockoutDates, onAddBlockout, o
             />
             <View style={{ flexDirection: 'row', gap: 12, marginTop: 8 }}>
               <TouchableOpacity
-                style={[styles.addButton, { flex: 1, backgroundColor: '#e2e8f0' }]}
+                style={[styles.addButton, { flex: 1, backgroundColor: '#DDE2EA' }]}
                 onPress={resetDeleteFlow}
                 disabled={deletingAccount}
               >
-                <Text style={[styles.addButtonText, { color: '#475569' }]}>{t('cancel')}</Text>
+                <Text style={[styles.addButtonText, { color: '#3E4960' }]}>{t('cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.deleteAccountButton, { flex: 1, marginBottom: 0 }]}
@@ -768,22 +786,20 @@ const TeamCard = ({ team, usersMap, t }) => {
         activeOpacity={0.7}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <View style={{ width: 40, height: 40, backgroundColor: '#eff6ff', borderRadius: 20, alignItems: 'center', justifyContent: 'center' }}>
-            <Users size={20} color="#007bff" />
-          </View>
+          <TeamTile team={team} size={44} radius={11} />
           <View>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: '#1e293b' }}>{team.name}</Text>
-            <Text style={{ fontSize: 13, color: '#64748b' }}>{memberIds.length} {t('members')}</Text>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: '#1D2230' }}>{team.name}</Text>
+            <Text style={{ fontSize: 13, color: '#566075' }}>{memberIds.length} {t('members')}</Text>
           </View>
         </View>
         <View>
-          {expanded ? <ChevronUp size={20} color="#cbd5e1" /> : <ChevronDown size={20} color="#cbd5e1" />}
+          {expanded ? <ChevronUp size={20} color="#C5CCD8" /> : <ChevronDown size={20} color="#C5CCD8" />}
         </View>
       </TouchableOpacity>
 
       {expanded && (
         <View style={styles.oosSection}>
-          <Text style={{ fontSize: 14, color: '#475569', fontStyle: 'italic', marginBottom: 12 }}>
+          <Text style={{ fontSize: 14, color: '#3E4960', fontStyle: 'italic', marginBottom: 12 }}>
             {team.description || (t('description') === 'Descripción' ? 'Sin descripción' : (t('description') === 'Descriere' ? 'Fără descriere' : 'No description'))}
           </Text>
           <Text style={styles.oosHeader}>{t('myTeam')}</Text>
@@ -794,18 +810,18 @@ const TeamCard = ({ team, usersMap, t }) => {
               const userRole = userProfile?.role === 'leader' ? 'Líder' : 'Miembro';
 
               return (
-                <View key={idx} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: idx === memberIds.length - 1 ? 0 : 1, borderBottomColor: '#f1f5f9' }}>
-                  <Text style={{ fontSize: 14, color: '#1e293b', fontWeight: '500' }}>
+                <View key={idx} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: idx === memberIds.length - 1 ? 0 : 1, borderBottomColor: '#EEF1F6' }}>
+                  <Text style={{ fontSize: 14, color: '#1D2230', fontWeight: '500' }}>
                     {userName}
                   </Text>
-                  <Text style={{ fontSize: 12, color: '#64748b', backgroundColor: '#f1f5f9', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 12, overflow: 'hidden' }}>
+                  <Text style={{ fontSize: 12, color: '#566075', backgroundColor: '#EEF1F6', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 12, overflow: 'hidden' }}>
                     {userRole}
                   </Text>
                 </View>
               );
             })
           ) : (
-            <Text style={{ fontSize: 13, color: '#94a3b8', fontStyle: 'italic' }}>No hay integrantes asignados.</Text>
+            <Text style={{ fontSize: 13, color: '#6B7588', fontStyle: 'italic' }}>No hay integrantes asignados.</Text>
           )}
         </View>
       )}
@@ -823,14 +839,14 @@ const LyricsModal = ({ visible, onClose, song, t }) => {
           <View style={styles.modalHeader}>
             <View style={{ flex: 1 }}>
               <Text style={styles.modalTitle}>{song.title}</Text>
-              <Text style={{ fontSize: 14, color: '#64748b' }}>{song.artist}</Text>
+              <Text style={{ fontSize: 14, color: '#566075' }}>{song.artist}</Text>
             </View>
             <TouchableOpacity onPress={onClose}>
-              <X size={24} color="#64748b" />
+              <X size={24} color="#566075" />
             </TouchableOpacity>
           </View>
           <ScrollView showsVerticalScrollIndicator={true}>
-            <Text style={{ fontSize: 16, lineHeight: 24, color: '#1e293b', paddingVertical: 10 }}>
+            <Text style={{ fontSize: 16, lineHeight: 24, color: '#1D2230', paddingVertical: 10 }}>
               {song.lyrics || t('noLyrics')}
             </Text>
           </ScrollView>
@@ -869,8 +885,8 @@ const OrderOfServiceList = ({ event, globalSongsMap, teammates, user, t, expande
             )}
           </View>
           {showNote && (
-            <View style={{ marginRight: 8, backgroundColor: '#fee2e2', padding: 4, borderRadius: 12 }}>
-              <MessageCircle size={14} color="#ef4444" />
+            <View style={{ marginRight: 8, backgroundColor: '#F6DDDF', padding: 4, borderRadius: 12 }}>
+              <MessageCircle size={14} color="#B3262E" />
             </View>
           )}
           {item.duration ? <Text style={styles.oosDuration}>{item.duration}m</Text> : null}
@@ -879,8 +895,8 @@ const OrderOfServiceList = ({ event, globalSongsMap, teammates, user, t, expande
         {isItemExpanded && (
           <View style={{ marginLeft: 20, marginTop: 4 }}>
             {showNote && (
-              <View style={{ padding: 8, backgroundColor: '#f1f5f9', borderRadius: 4, marginBottom: 8 }}>
-                <Text style={{ fontSize: 13, color: '#475569', fontStyle: 'italic' }}>
+              <View style={{ padding: 8, backgroundColor: '#EEF1F6', borderRadius: 4, marginBottom: 8 }}>
+                <Text style={{ fontSize: 13, color: '#3E4960', fontStyle: 'italic' }}>
                   {item.details}
                 </Text>
               </View>
@@ -889,25 +905,25 @@ const OrderOfServiceList = ({ event, globalSongsMap, teammates, user, t, expande
               <View style={[styles.songAttachments, { marginLeft: 0 }]}>
                 {song.pdfUrl && (
                   <TouchableOpacity style={styles.attachmentBtn} onPress={() => openExternalUrl(song.pdfUrl)}>
-                    <FileText size={14} color="#007bff" />
+                    <FileText size={14} color="#1F6FB8" />
                     <Text style={styles.attachmentText}>{t('chords')}</Text>
                   </TouchableOpacity>
                 )}
                 {song.lyrics && (
                   <TouchableOpacity style={styles.attachmentBtn} onPress={() => onSelectLyrics(song)}>
-                    <Music size={14} color="#007bff" />
+                    <Music size={14} color="#1F6FB8" />
                     <Text style={styles.attachmentText}>{t('lyrics')}</Text>
                   </TouchableOpacity>
                 )}
                 {song.mp3Url && (
                   <TouchableOpacity style={styles.attachmentBtn} onPress={() => openExternalUrl(song.mp3Url)}>
-                    <Play size={14} color="#007bff" />
+                    <Play size={14} color="#1F6FB8" />
                     <Text style={styles.attachmentText}>{t('audio')}</Text>
                   </TouchableOpacity>
                 )}
                 {song.youtubeUrl && (
                   <TouchableOpacity style={styles.attachmentBtn} onPress={() => openExternalUrl(song.youtubeUrl, { youtubeOnly: true })}>
-                    <ExternalLink size={14} color="#007bff" />
+                    <ExternalLink size={14} color="#1F6FB8" />
                     <Text style={styles.attachmentText}>YouTube</Text>
                   </TouchableOpacity>
                 )}
@@ -944,12 +960,12 @@ const AssignmentCard = ({ assignment, event, onAccept, onDecline, t, language, o
           ) : null}
           <Text style={styles.cardTitle}>{event.title}</Text>
           <View style={styles.metaRow}>
-            <Clock size={12} color="#64748b" />
+            <Clock size={12} color="#566075" />
             <Text style={styles.cardTime}>{formattedDate} • {formattedTime}</Text>
           </View>
           {event.location ? (
             <View style={styles.metaRow}>
-              <MapPin size={12} color="#64748b" />
+              <MapPin size={12} color="#566075" />
               <Text style={styles.cardLocation}>{event.location}</Text>
             </View>
           ) : null}
@@ -957,21 +973,12 @@ const AssignmentCard = ({ assignment, event, onAccept, onDecline, t, language, o
 
         <View style={styles.cardActions}>
           {interaction.showStatusBadgeOnList ? (
-            <View style={styles.confirmedBadge}>
-              {assignment.status === 'confirmed' ? (
-                <>
-                  <CheckCircle size={14} color="#166534" />
-                  <Text style={styles.confirmedText}>{t('confirmed')}</Text>
-                </>
-              ) : (
-                <>
-                  <MinusCircle size={14} color="#991b1b" />
-                  <Text style={{ ...styles.confirmedText, color: '#991b1b' }}>{t('declined')}</Text>
-                </>
-              )}
-            </View>
+            <StatusChip
+              status={assignment.status}
+              label={assignment.status === 'confirmed' ? t('confirmed') : t('declined')}
+            />
           ) : null}
-          <ChevronRight size={20} color="#cbd5e1" />
+          <ChevronRight size={20} color="#C5CCD8" />
         </View>
       </TouchableOpacity>
 
@@ -984,7 +991,7 @@ const AssignmentCard = ({ assignment, event, onAccept, onDecline, t, language, o
             style={[styles.acceptButton, styles.agendaActionButton, styles.agendaDeclineButton]}
             onPress={() => onDecline(assignment.id, event.title)}
           >
-            <Text style={{ ...styles.acceptButtonText, color: '#991b1b' }}>{t('decline')}</Text>
+            <Text style={{ ...styles.acceptButtonText, color: '#8F1D24' }}>{t('decline')}</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -1010,18 +1017,18 @@ const ServiceCard = ({ event, t, language, onPress }) => {
         <View style={styles.cardInfo}>
           <Text style={styles.cardTitle}>{event.title}</Text>
           <View style={styles.metaRow}>
-            <Clock size={12} color="#64748b" />
+            <Clock size={12} color="#566075" />
             <Text style={styles.cardTime}>{formattedDate} • {formattedTime}</Text>
           </View>
           {event.location ? (
             <View style={styles.metaRow}>
-              <MapPin size={12} color="#64748b" />
+              <MapPin size={12} color="#566075" />
               <Text style={styles.cardLocation}>{event.location}</Text>
             </View>
           ) : null}
         </View>
         <View style={styles.cardActions}>
-          <ChevronRight size={20} color="#cbd5e1" />
+          <ChevronRight size={20} color="#C5CCD8" />
         </View>
       </TouchableOpacity>
     </View>
@@ -1052,7 +1059,7 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc' }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#F7F9FC' }}>
         {/* Detail Header */}
         <View style={{
           flexDirection: 'row',
@@ -1061,16 +1068,16 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
           paddingVertical: 16,
           backgroundColor: 'white',
           borderBottomWidth: 1,
-          borderBottomColor: '#f1f5f9'
+          borderBottomColor: '#EEF1F6'
         }}>
           <TouchableOpacity onPress={onClose} style={{ padding: 4, marginRight: 12 }}>
-            <ChevronLeft size={28} color="#007bff" />
+            <ChevronLeft size={28} color="#1F6FB8" />
           </TouchableOpacity>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 18, fontWeight: '700', color: '#1e293b' }} numberOfLines={1}>
+            <Text style={{ fontSize: 18, fontWeight: '700', color: '#1D2230' }} numberOfLines={1}>
               {event.title}
             </Text>
-            <Text style={{ fontSize: 13, color: '#64748b', marginTop: 2 }}>
+            <Text style={{ fontSize: 13, color: '#566075', marginTop: 2 }}>
               {formattedDate} • {formattedTime}
             </Text>
           </View>
@@ -1085,20 +1092,20 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
               padding: 16,
               marginBottom: 16,
               borderWidth: 1,
-              borderColor: '#e2e8f0',
+              borderColor: '#DDE2EA',
               flexDirection: 'row',
               alignItems: 'center',
               gap: 8
             }}>
-              <MapPin size={16} color="#64748b" />
-              <Text style={{ fontSize: 14, color: '#475569', fontWeight: '500' }}>
+              <MapPin size={16} color="#566075" />
+              <Text style={{ fontSize: 14, color: '#3E4960', fontWeight: '500' }}>
                 {event.location}
               </Text>
             </View>
           ) : null}
 
           {/* Sub-tabs header */}
-          <View style={{ flexDirection: 'row', marginBottom: 16, backgroundColor: '#f1f5f9', borderRadius: 8, padding: 4 }}>
+          <View style={{ flexDirection: 'row', marginBottom: 16, backgroundColor: '#EEF1F6', borderRadius: 8, padding: 4 }}>
             <TouchableOpacity style={[styles.subTabBtn, activeSubTab === 'orden' && styles.subTabBtnActive]} onPress={() => setActiveSubTab('orden')}>
               <Text style={[styles.subTabTxt, activeSubTab === 'orden' && styles.subTabTxtActive]}>{t('orderTab')}</Text>
             </TouchableOpacity>
@@ -1112,7 +1119,7 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
 
           {/* Tab content */}
           {activeSubTab === 'orden' && (
-            <View style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#e2e8f0', marginBottom: 20 }}>
+            <View style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#DDE2EA', marginBottom: 20 }}>
               <OrderOfServiceList
                 event={event}
                 globalSongsMap={globalSongsMap}
@@ -1130,7 +1137,7 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
           )}
 
           {activeSubTab === 'equipos' && (
-            <View style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#e2e8f0', marginBottom: 20 }}>
+            <View style={{ backgroundColor: 'white', borderRadius: 12, padding: 16, borderWidth: 1, borderColor: '#DDE2EA', marginBottom: 20 }}>
               {teammates && teammates.length > 0 ? (
                 (() => {
                   const grouped = {};
@@ -1141,11 +1148,11 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
                   });
                   return Object.keys(grouped).map(pos => (
                     <View key={pos} style={{ marginBottom: 12 }}>
-                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748b', textTransform: 'uppercase', marginBottom: 6 }}>{pos}</Text>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: '#566075', textTransform: 'uppercase', marginBottom: 6 }}>{pos}</Text>
                       {grouped[pos].map(tm => (
                         <View key={tm.id} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4, paddingLeft: 8 }}>
-                          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: tm.status === 'confirmed' ? '#22c55e' : (tm.status === 'declined' ? '#ef4444' : '#cbd5e1'), marginRight: 8 }} />
-                          <Text style={{ fontSize: 14, color: '#1e293b' }}>{tm.userName || tm.userEmail?.split('@')[0]}</Text>
+                          <View style={{ marginRight: 8 }}><Stitch kind={stitchKind(tm.status)} size={12} /></View>
+                          <Text style={{ fontSize: 14, color: '#1D2230' }}>{tm.userName || tm.userEmail?.split('@')[0]}</Text>
                         </View>
                       ))}
                     </View>
@@ -1158,15 +1165,15 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
           )}
 
           {activeSubTab === 'horario' && (
-            <View style={{ backgroundColor: 'white', padding: 16, borderRadius: 12, borderWidth: 1, borderColor: '#e2e8f0', marginBottom: 20 }}>
+            <View style={{ backgroundColor: 'white', padding: 16, borderRadius: 12, borderWidth: 1, borderColor: '#DDE2EA', marginBottom: 20 }}>
               <View style={{ marginBottom: 12 }}>
-                <Text style={{ fontSize: 12, color: '#64748b', fontWeight: '600', marginBottom: 2 }}>{t('dateAndTime')}</Text>
-                <Text style={{ fontSize: 15, color: '#1e293b', fontWeight: '500' }}>{formattedDate} {t('dateTimeSeparator')} {formattedTime}</Text>
+                <Text style={{ fontSize: 12, color: '#566075', fontWeight: '600', marginBottom: 2 }}>{t('dateAndTime')}</Text>
+                <Text style={{ fontSize: 15, color: '#1D2230', fontWeight: '500' }}>{formattedDate} {t('dateTimeSeparator')} {formattedTime}</Text>
               </View>
               {event.location && (
                 <View>
-                  <Text style={{ fontSize: 12, color: '#64748b', fontWeight: '600', marginBottom: 2 }}>{t('location')}</Text>
-                  <Text style={{ fontSize: 15, color: '#1e293b', fontWeight: '500' }}>{event.location}</Text>
+                  <Text style={{ fontSize: 12, color: '#566075', fontWeight: '600', marginBottom: 2 }}>{t('location')}</Text>
+                  <Text style={{ fontSize: 15, color: '#1D2230', fontWeight: '500' }}>{event.location}</Text>
                 </View>
               )}
             </View>
@@ -1185,6 +1192,14 @@ const ServiceDetailModal = ({ visible, onClose, event, globalSongsMap, teammates
 };
 
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({
+    ZillaSlab_600SemiBold: require('./assets/fonts/ZillaSlab_600SemiBold.ttf'),
+    ZillaSlab_700Bold: require('./assets/fonts/ZillaSlab_700Bold.ttf'),
+    AlbertSans_400Regular: require('./assets/fonts/AlbertSans_400Regular.ttf'),
+    AlbertSans_500Medium: require('./assets/fonts/AlbertSans_500Medium.ttf'),
+    AlbertSans_600SemiBold: require('./assets/fonts/AlbertSans_600SemiBold.ttf'),
+    AlbertSans_700Bold: require('./assets/fonts/AlbertSans_700Bold.ttf'),
+  });
   const [user, setUser] = useState(null);
   const [userName, setUserName] = useState('');
   const [initializing, setInitializing] = useState(true);
@@ -1645,10 +1660,10 @@ export default function App() {
     }
   };
 
-  if (initializing) {
+  if (initializing || !(fontsLoaded || fontError)) {
     return (
       <View style={styles.loadingCenter}>
-        <ActivityIndicator size="large" color="#007bff" />
+        <ActivityIndicator size="large" color="#1F6FB8" />
       </View>
     );
   }
@@ -1662,26 +1677,26 @@ export default function App() {
       <SafeAreaView style={styles.container}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => setShowSettings(true)} style={styles.settingsBtn}>
-            <Settings size={24} color="#64748b" />
+            <Settings size={24} color="#566075" />
           </TouchableOpacity>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Text style={styles.headerTitle}>{userName || user.email.split('@')[0]}</Text>
             {isAvailableToday ? (
               <View style={styles.statusBadgeAvailable}>
-                <CheckCircle size={14} color="#166534" />
+                <CheckCircle size={14} color="#14497F" />
                 <Text style={styles.statusTextAvailable}></Text>
               </View>
             ) : (
               <View style={styles.statusBadgeUnavailable}>
-                <MinusCircle size={14} color="#991b1b" />
+                <MinusCircle size={14} color="#8F1D24" />
                 <Text style={styles.statusTextUnavailable}></Text>
               </View>
             )}
           </View>
 
           <TouchableOpacity onPress={handleLogout}>
-            <LogOut size={24} color="#64748b" />
+            <LogOut size={24} color="#566075" />
           </TouchableOpacity>
         </View>
 
@@ -1702,11 +1717,11 @@ export default function App() {
           <View style={styles.modalOverlay}>
             <View style={[styles.modalContent, { maxWidth: 400 }]}>
               <Text style={styles.modalTitle}>{t('declineAssignmentTitle')}</Text>
-              <Text style={{ fontSize: 14, color: '#64748b', marginBottom: 16 }}>
+              <Text style={{ fontSize: 14, color: '#566075', marginBottom: 16 }}>
                 {t('declineAssignmentMessage')}
               </Text>
               <TextInput
-                style={{ borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 12, minHeight: 80, textAlignVertical: 'top', marginBottom: 16, fontSize: 14 }}
+                style={{ borderWidth: 1, borderColor: '#DDE2EA', borderRadius: 8, padding: 12, minHeight: 80, textAlignVertical: 'top', marginBottom: 16, fontSize: 14 }}
                 placeholder={t('declineReasonPlaceholder')}
                 multiline
                 value={declineReason}
@@ -1715,12 +1730,12 @@ export default function App() {
               />
               <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 12 }}>
                 <TouchableOpacity disabled={declineSubmitting} onPress={() => setDecliningAssignmentId(null)} style={{ padding: 12 }}>
-                  <Text style={{ color: '#64748b', fontWeight: '600' }}>{t('cancel')}</Text>
+                  <Text style={{ color: '#566075', fontWeight: '600' }}>{t('cancel')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
                   onPress={submitDecline} 
                   disabled={declineReason.trim().length === 0 || declineSubmitting}
-                  style={{ backgroundColor: declineReason.trim().length === 0 || declineSubmitting ? '#cbd5e1' : '#ef4444', padding: 12, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ backgroundColor: declineReason.trim().length === 0 || declineSubmitting ? '#C5CCD8' : '#B3262E', padding: 12, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   <Text style={{ color: 'white', fontWeight: '600' }}>{declineSubmitting ? t('loading') : t('submitDecline')}</Text>
                 </TouchableOpacity>
@@ -1754,13 +1769,13 @@ export default function App() {
                   ).length;
                   if (pendingCount === 0) return null;
                   return (
-                    <View style={{ backgroundColor: '#ef4444', borderRadius: 12, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginRight: 4 }}>
+                    <View style={{ backgroundColor: '#B3262E', borderRadius: 12, minWidth: 24, height: 24, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginRight: 4 }}>
                       <Text style={{ color: 'white', fontSize: 13, fontWeight: '700' }}>{pendingCount}</Text>
                     </View>
                   );
                 })()}
               </View>
-              {loading && <ActivityIndicator color="#007bff" style={{ marginVertical: 20 }} />}
+              {loading && <ActivityIndicator color="#1F6FB8" style={{ marginVertical: 20 }} />}
               {(() => {
                 const myEvents = upcomingEvents
                   .filter(event => assignments.some(a => a.eventId === event.id))
@@ -1772,7 +1787,7 @@ export default function App() {
                 if (myEvents.length === 0 && !loading) {
                   return (
                     <View style={styles.emptyState}>
-                      <Calendar size={48} color="#94a3b8" />
+                      <Calendar size={48} color="#6B7588" />
                       <Text style={styles.emptyStateText}>{t('noAssignments')}</Text>
                     </View>
                   );
@@ -1797,10 +1812,10 @@ export default function App() {
           ) : activeTab === 'services' ? (
             <>
               <Text style={styles.sectionTitle}>{t('services')}</Text>
-              {loading && <ActivityIndicator color="#007bff" style={{ marginVertical: 20 }} />}
+              {loading && <ActivityIndicator color="#1F6FB8" style={{ marginVertical: 20 }} />}
               {upcomingEvents.length === 0 && !loading ? (
                 <View style={styles.emptyState}>
-                  <ClipboardList size={48} color="#94a3b8" />
+                  <ClipboardList size={48} color="#6B7588" />
                   <Text style={styles.emptyStateText}>{t('noAssignments')}</Text>
                 </View>
               ) : (
@@ -1820,7 +1835,7 @@ export default function App() {
               <Text style={styles.sectionTitle}>{t('wall')}</Text>
               {announcements.length === 0 ? (
                 <View style={styles.emptyState}>
-                  <Megaphone size={48} color="#94a3b8" />
+                  <Megaphone size={48} color="#6B7588" />
                   <Text style={styles.emptyStateText}>{t('noAnnouncements')}</Text>
                 </View>
               ) : (
@@ -1843,17 +1858,17 @@ export default function App() {
                     return (
                       <View key={post.id} style={styles.postCard}>
                         <View style={styles.postHeader}>
-                          <View style={[styles.typeIcon, { backgroundColor: post.type === 'alert' ? '#fef2f2' : post.type === 'important' ? '#fffbeb' : '#f0f9ff' }]}>
-                            {post.type === 'alert' ? <AlertTriangle size={18} color="#ef4444" /> :
-                              post.type === 'important' ? <Bell size={18} color="#f59e0b" /> :
-                                <Info size={18} color="#3b82f6" />}
+                          <View style={[styles.typeIcon, { backgroundColor: post.type === 'alert' ? '#FBEFF0' : post.type === 'important' ? '#fffbeb' : '#f0f9ff' }]}>
+                            {post.type === 'alert' ? <AlertTriangle size={18} color="#B3262E" /> :
+                              post.type === 'important' ? <Bell size={18} color="#B7791F" /> :
+                                <Info size={18} color="#1F6FB8" />}
                           </View>
                           <View style={{ flex: 1 }}>
                             <Text style={styles.postTitle}>{post.title}</Text>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 }}>
                               {teamName && (
-                                <View style={{ backgroundColor: '#eff6ff', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
-                                  <Text style={{ fontSize: 10, color: '#007bff', fontWeight: '700', textTransform: 'uppercase' }}>{teamName}</Text>
+                                <View style={{ backgroundColor: '#E3EEF9', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }}>
+                                  <Text style={{ fontSize: 10, color: '#1F6FB8', fontWeight: '700', textTransform: 'uppercase' }}>{teamName}</Text>
                                 </View>
                               )}
                               <Text style={styles.postMeta}>{post.authorName} • {post.createdAt?.toDate().toLocaleDateString(getDateLocale(language))}</Text>
@@ -1872,7 +1887,7 @@ export default function App() {
               <Text style={styles.sectionTitle}>{t('teams')}</Text>
               {teams.length === 0 ? (
                 <View style={styles.emptyState}>
-                  <Users size={48} color="#94a3b8" />
+                  <Users size={48} color="#6B7588" />
                   <Text style={styles.emptyStateText}>{t('noTeams')}</Text>
                 </View>
               ) : (
@@ -1886,23 +1901,23 @@ export default function App() {
 
         <View style={styles.navBar}>
           <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('turns')}>
-            <Calendar size={24} color={activeTab === 'turns' ? '#007bff' : '#94a3b8'} />
-            <Text style={[styles.navText, activeTab === 'turns' && { color: '#007bff' }]}>{t('agenda')}</Text>
+            <Calendar size={24} color={activeTab === 'turns' ? '#1F6FB8' : '#6B7588'} />
+            <Text style={[styles.navText, activeTab === 'turns' && { color: '#1F6FB8' }]}>{t('agenda')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('services')}>
-            <ClipboardList size={24} color={activeTab === 'services' ? '#007bff' : '#94a3b8'} />
-            <Text style={[styles.navText, activeTab === 'services' && { color: '#007bff' }]}>{t('services')}</Text>
+            <ClipboardList size={24} color={activeTab === 'services' ? '#1F6FB8' : '#6B7588'} />
+            <Text style={[styles.navText, activeTab === 'services' && { color: '#1F6FB8' }]}>{t('services')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('teams')}>
-            <Users size={24} color={activeTab === 'teams' ? '#007bff' : '#94a3b8'} />
-            <Text style={[styles.navText, activeTab === 'teams' && { color: '#007bff' }]}>{t('teams')}</Text>
+            <Users size={24} color={activeTab === 'teams' ? '#1F6FB8' : '#6B7588'} />
+            <Text style={[styles.navText, activeTab === 'teams' && { color: '#1F6FB8' }]}>{t('teams')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.navItem} onPress={() => setActiveTab('wall')}>
             <View>
-              <Megaphone size={24} color={activeTab === 'wall' ? '#007bff' : '#94a3b8'} />
+              <Megaphone size={24} color={activeTab === 'wall' ? '#1F6FB8' : '#6B7588'} />
               {activeTab !== 'wall' && announcements.length > 0 && <View style={styles.notifDot} />}
             </View>
-            <Text style={[styles.navText, activeTab === 'wall' && { color: '#007bff' }]}>{t('wall')}</Text>
+            <Text style={[styles.navText, activeTab === 'wall' && { color: '#1F6FB8' }]}>{t('wall')}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -1911,34 +1926,34 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
+  container: { flex: 1, backgroundColor: '#F7F9FC' },
   loadingCenter: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   loginContainer: { flex: 1, justifyContent: 'center', padding: 30, backgroundColor: 'white' },
-  loginTitle: { fontSize: 28, fontWeight: '800', color: '#1e293b', marginBottom: 8 },
-  loginSubtitle: { fontSize: 16, color: '#64748b', marginBottom: 40 },
+  loginTitle: { fontFamily: fonts.title, fontSize: 30, color: '#1D2230', marginBottom: 8 },
+  loginSubtitle: { fontSize: 16, color: '#566075', marginBottom: 40 },
   inputGroup: { marginBottom: 20 },
-  label: { fontSize: 14, fontWeight: '600', color: '#475569', marginBottom: 8 },
-  input: { borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 10, padding: 12, fontSize: 16, backgroundColor: '#f8fafc', color: '#1e293b' },
-  loginButton: { backgroundColor: '#007bff', padding: 16, borderRadius: 10, alignItems: 'center', marginTop: 10 },
+  label: { fontSize: 14, fontWeight: '600', color: '#3E4960', marginBottom: 8 },
+  input: { borderWidth: 1, borderColor: '#DDE2EA', borderRadius: 10, padding: 12, fontSize: 16, backgroundColor: '#F7F9FC', color: '#1D2230' },
+  loginButton: { backgroundColor: '#1F6FB8', padding: 16, borderRadius: 10, alignItems: 'center', marginTop: 10 },
   loginButtonText: { color: 'white', fontSize: 16, fontWeight: '700' },
   forgotPasswordBtn: { alignSelf: 'flex-end', marginBottom: 20, marginTop: -10 },
-  forgotPasswordText: { color: '#007bff', fontSize: 14, fontWeight: '600' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, backgroundColor: 'white', borderBottomWidth: 1, borderBottomColor: '#f1f5f9' },
-  headerSub: { fontSize: 14, color: '#64748b' },
-  headerTitle: { fontSize: 15, fontWeight: '700', color: '#1e293b' },
+  forgotPasswordText: { color: '#1F6FB8', fontSize: 14, fontWeight: '600' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 20, backgroundColor: 'white', borderBottomWidth: 1, borderBottomColor: '#EEF1F6' },
+  headerSub: { fontSize: 14, color: '#566075' },
+  headerTitle: { fontFamily: fonts.title, fontSize: 17, color: '#1D2230' },
   content: { flex: 1, padding: 20 },
-  sectionTitle: { fontSize: 13, fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 16 },
+  sectionTitle: { fontSize: 13, fontWeight: '700', color: '#6B7588', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 16 },
   card: { backgroundColor: 'white', borderRadius: 16, marginBottom: 16, elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 10, overflow: 'hidden' },
   cardMain: { padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   cardInfo: { flex: 1 },
   tagContainer: { marginBottom: 8 },
-  positionTag: { alignSelf: 'flex-start', backgroundColor: '#eff6ff', color: '#007bff', fontSize: 11, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, textTransform: 'uppercase' },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: '#1e293b', marginBottom: 6 },
+  positionTag: { alignSelf: 'flex-start', backgroundColor: '#E3EEF9', color: '#1F6FB8', fontSize: 11, fontWeight: '800', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, textTransform: 'uppercase' },
+  cardTitle: { fontFamily: fonts.title, fontSize: 19, color: '#1D2230', marginBottom: 6 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 },
-  cardTime: { fontSize: 13, color: '#64748b' },
-  cardLocation: { fontSize: 12, color: '#94a3b8' },
+  cardTime: { fontSize: 13, color: '#566075' },
+  cardLocation: { fontSize: 12, color: '#6B7588' },
   cardActions: { marginLeft: 16, alignItems: 'flex-end' },
-  acceptButton: { backgroundColor: '#007bff', paddingHorizontal: 10, paddingVertical: 10, borderRadius: 10 },
+  acceptButton: { backgroundColor: '#1F6FB8', paddingHorizontal: 10, paddingVertical: 10, minHeight: 48, justifyContent: 'center', borderRadius: 10 },
   acceptButtonText: { color: 'white', fontSize: 14, fontWeight: '700' },
   agendaActionsRow: {
     flexDirection: 'row',
@@ -1946,64 +1961,64 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 16,
     borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    borderTopColor: '#EEF1F6',
     paddingTop: 12,
   },
   agendaActionButton: { flex: 1, alignItems: 'center' },
-  agendaDeclineButton: { backgroundColor: '#fee2e2', borderColor: '#fee2e2' },
-  confirmedBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#dcfce7', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
-  confirmedText: { color: '#166534', fontSize: 12, fontWeight: '600' },
-  oosSection: { backgroundColor: '#f8fafc', padding: 16, borderTopWidth: 1, borderTopColor: '#f1f5f9' },
-  oosHeader: { fontSize: 11, fontWeight: '800', color: '#94a3b8', marginBottom: 12, letterSpacing: 1 },
+  agendaDeclineButton: { backgroundColor: '#F6DDDF', borderColor: '#F6DDDF' },
+  confirmedBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#E3EEF9', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
+  confirmedText: { color: '#14497F', fontSize: 12, fontWeight: '600' },
+  oosSection: { backgroundColor: '#F7F9FC', padding: 16, borderTopWidth: 1, borderTopColor: '#EEF1F6' },
+  oosHeader: { fontSize: 11, fontWeight: '800', color: '#6B7588', marginBottom: 12, letterSpacing: 1 },
   oosItem: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  oosDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: '#cbd5e1', marginRight: 12, marginTop: 8 },
-  oosTitle: { fontSize: 14, color: '#1e293b', fontWeight: '600' },
-  oosSongTitle: { fontSize: 12, color: '#007bff', marginTop: 2 },
-  oosDuration: { fontSize: 12, color: '#94a3b8' },
+  oosDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: '#C5CCD8', marginRight: 12, marginTop: 8 },
+  oosTitle: { fontSize: 14, color: '#1D2230', fontWeight: '600' },
+  oosSongTitle: { fontSize: 12, color: '#1F6FB8', marginTop: 2 },
+  oosDuration: { fontSize: 12, color: '#6B7588' },
   oosItemContainer: { marginBottom: 16 },
   songAttachments: { flexDirection: 'row', marginLeft: 16, marginTop: 8, gap: 10 },
-  attachmentBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#eff6ff', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  attachmentText: { fontSize: 11, color: '#007bff', fontWeight: '700' },
-  oosEmpty: { fontSize: 13, color: '#94a3b8', fontStyle: 'italic', textAlign: 'center' },
+  attachmentBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#E3EEF9', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+  attachmentText: { fontSize: 11, color: '#1F6FB8', fontWeight: '700' },
+  oosEmpty: { fontSize: 13, color: '#6B7588', fontStyle: 'italic', textAlign: 'center' },
   emptyState: { alignItems: 'center', marginTop: 60, gap: 12 },
-  emptyStateText: { color: '#94a3b8', fontSize: 14 },
-  navBar: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 12, backgroundColor: 'white', borderTopWidth: 1, borderTopColor: '#f1f5f9' },
-  navItem: { alignItems: 'center', gap: 4 },
-  navText: { fontSize: 11, fontWeight: '600', color: '#94a3b8' },
-  notifDot: { position: 'absolute', top: 0, right: 0, width: 8, height: 8, borderRadius: 4, backgroundColor: '#ef4444', borderWidth: 1, borderColor: 'white' },
+  emptyStateText: { color: '#6B7588', fontSize: 14 },
+  navBar: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 12, backgroundColor: 'white', borderTopWidth: 1, borderTopColor: '#EEF1F6' },
+  navItem: { alignItems: 'center', justifyContent: 'center', gap: 4, minHeight: 48, minWidth: 64 },
+  navText: { fontSize: 11, fontWeight: '600', color: '#6B7588' },
+  notifDot: { position: 'absolute', top: 0, right: 0, width: 8, height: 8, borderRadius: 4, backgroundColor: '#B3262E', borderWidth: 1, borderColor: 'white' },
   subTabBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 6 },
   subTabBtnActive: { backgroundColor: 'white', shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
-  subTabTxt: { fontSize: 13, fontWeight: '600', color: '#64748b' },
-  subTabTxtActive: { color: '#007bff' },
+  subTabTxt: { fontSize: 13, fontWeight: '600', color: '#566075' },
+  subTabTxtActive: { color: '#1F6FB8' },
 
   // El Muro styles
-  postCard: { backgroundColor: 'white', borderRadius: 16, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: '#f1f5f9' },
+  postCard: { backgroundColor: 'white', borderRadius: 16, padding: 20, marginBottom: 16, borderWidth: 1, borderColor: '#EEF1F6' },
   postHeader: { flexDirection: 'row', gap: 12, marginBottom: 12 },
   typeIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  postTitle: { fontSize: 16, fontWeight: '700', color: '#1e293b' },
-  postMeta: { fontSize: 12, color: '#94a3b8', marginTop: 2 },
-  postContent: { fontSize: 14, color: '#475569', lineHeight: 20 },
+  postTitle: { fontSize: 16, fontWeight: '700', color: '#1D2230' },
+  postMeta: { fontSize: 12, color: '#6B7588', marginTop: 2 },
+  postContent: { fontSize: 14, color: '#3E4960', lineHeight: 20 },
 
   // Settings Modal Styles
   modalOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end', zIndex: 1000 },
-  modalContent: { backgroundColor: '#f1f5f9', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, height: '80%' },
+  modalContent: { backgroundColor: '#EEF1F6', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, height: '80%' },
   settingsBox: { backgroundColor: 'white', borderRadius: 16, padding: 20, marginBottom: 16, elevation: 1, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 5 },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
-  modalTitle: { fontSize: 20, fontWeight: '700', color: '#1e293b' },
-  sectionHeader: { fontSize: 16, fontWeight: '700', color: '#1e293b', marginBottom: 4 },
-  sectionSub: { fontSize: 13, color: '#64748b', marginBottom: 16 },
-  addBlockoutForm: { backgroundColor: '#f8fafc', padding: 16, borderRadius: 12, marginBottom: 20 },
-  labelSmall: { fontSize: 12, fontWeight: '600', color: '#475569', marginBottom: 6 },
-  inputSmall: { backgroundColor: 'white', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 8, padding: 10, fontSize: 14, marginBottom: 12, color: '#1e293b' },
-  addButton: { backgroundColor: '#007bff', padding: 12, borderRadius: 8, alignItems: 'center' },
+  modalTitle: { fontSize: 20, fontWeight: '700', color: '#1D2230' },
+  sectionHeader: { fontSize: 16, fontWeight: '700', color: '#1D2230', marginBottom: 4 },
+  sectionSub: { fontSize: 13, color: '#566075', marginBottom: 16 },
+  addBlockoutForm: { backgroundColor: '#F7F9FC', padding: 16, borderRadius: 12, marginBottom: 20 },
+  labelSmall: { fontSize: 12, fontWeight: '600', color: '#3E4960', marginBottom: 6 },
+  inputSmall: { backgroundColor: 'white', borderWidth: 1, borderColor: '#DDE2EA', borderRadius: 8, padding: 10, fontSize: 14, marginBottom: 12, color: '#1D2230' },
+  addButton: { backgroundColor: '#1F6FB8', padding: 12, borderRadius: 8, alignItems: 'center' },
   addButtonText: { color: 'white', fontWeight: '700', fontSize: 14 },
   blockoutList: { gap: 12 },
-  blockoutItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, backgroundColor: 'white', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 12 },
-  blockoutDates: { fontSize: 14, fontWeight: '700', color: '#1e293b' },
-  blockoutReason: { fontSize: 13, color: '#64748b' },
-  emptyText: { textAlign: 'center', color: '#94a3b8', fontStyle: 'italic', marginTop: 20 },
+  blockoutItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16, backgroundColor: 'white', borderWidth: 1, borderColor: '#DDE2EA', borderRadius: 12 },
+  blockoutDates: { fontSize: 14, fontWeight: '700', color: '#1D2230' },
+  blockoutReason: { fontSize: 13, color: '#566075' },
+  emptyText: { textAlign: 'center', color: '#6B7588', fontStyle: 'italic', marginTop: 20 },
   deleteAccountButton: {
-    backgroundColor: '#ef4444',
+    backgroundColor: '#B3262E',
     padding: 14,
     borderRadius: 10,
     alignItems: 'center',
@@ -2011,9 +2026,9 @@ const styles = StyleSheet.create({
   },
   deleteAccountButtonText: { color: 'white', fontWeight: '700', fontSize: 14 },
   settingsBtn: { padding: 4 },
-  statusBadgeAvailable: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#dcfce7', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 100 },
-  statusTextAvailable: { fontSize: 11, fontWeight: '700', color: '#166534' },
-  statusBadgeUnavailable: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#fee2e2', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 100 },
-  statusTextUnavailable: { fontSize: 11, fontWeight: '700', color: '#991b1b' },
+  statusBadgeAvailable: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#E3EEF9', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 100 },
+  statusTextAvailable: { fontSize: 11, fontWeight: '700', color: '#14497F' },
+  statusBadgeUnavailable: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#F6DDDF', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 100 },
+  statusTextUnavailable: { fontSize: 11, fontWeight: '700', color: '#8F1D24' },
 });
 

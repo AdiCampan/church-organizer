@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { auth } from '../firebase';
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from 'firebase/auth';
-import { Calendar, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { Band, Motif } from '../design/Motif.jsx';
+import { PALETTE } from '../design/motifs.js';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -44,131 +46,142 @@ const Login = () => {
         }
     };
 
-    if (showForgot) {
-        return (
-            <div style={styles.container}>
-                <div style={styles.loginCard}>
-                    <button
-                        onClick={() => { setShowForgot(false); setError(''); setMessage(''); }}
-                        style={{ background: 'none', border: 'none', display: 'flex', alignItems: 'center', gap: '8px', color: '#64748b', cursor: 'pointer', marginBottom: '24px', padding: 0 }}
-                    >
-                        <ArrowLeft size={18} />
-                        Volver al inicio
-                    </button>
+    const form = showForgot ? (
+        <>
+            <button
+                onClick={() => { setShowForgot(false); setError(''); setMessage(''); }}
+                className="login-back"
+            >
+                <ArrowLeft size={18} />
+                Volver al inicio
+            </button>
 
-                    <div style={styles.logoContainer}>
-                        <h2 style={styles.title}>Restablecer Contraseña</h2>
-                        <p style={styles.subtitle}>Escribe tu correo y te enviaremos un enlace para cambiar tu contraseña.</p>
-                    </div>
-
-                    <form onSubmit={handleForgotPassword} style={styles.form}>
-                        {error && <div style={styles.error}>{error}</div>}
-                        {message && <div style={styles.success}>{message}</div>}
-
-                        <div style={styles.inputGroup}>
-                            <label style={styles.label}>Correo Electrónico</label>
-                            <input
-                                type="email"
-                                value={resetEmail}
-                                onChange={(e) => setResetEmail(e.target.value)}
-                                style={styles.input}
-                                placeholder="ejemplo@iglesia.com"
-                                required
-                            />
-                        </div>
-
-                        <button type="submit" disabled={loading} style={styles.button}>
-                            {loading ? 'Enviando...' : 'Enviar enlace'}
-                        </button>
-                    </form>
-                </div>
+            <div style={styles.logoContainer}>
+                <h2 style={styles.title}>Restablecer Contraseña</h2>
+                <p style={styles.subtitle}>Escribe tu correo y te enviaremos un enlace para cambiar tu contraseña.</p>
             </div>
-        );
-    }
+
+            <form onSubmit={handleForgotPassword} style={styles.form}>
+                {error && <div role="alert" style={styles.error}>{error}</div>}
+                {message && <div role="status" style={styles.success}>{message}</div>}
+
+                <div style={styles.inputGroup}>
+                    <label htmlFor="reset-email" style={styles.label}>Correo Electrónico</label>
+                    <input
+                        id="reset-email"
+                        type="email"
+                        value={resetEmail}
+                        onChange={(e) => setResetEmail(e.target.value)}
+                        style={styles.input}
+                        placeholder="ejemplo@iglesia.com"
+                        required
+                    />
+                </div>
+
+                <button type="submit" disabled={loading} className="login-submit">
+                    {loading ? 'Enviando...' : 'Enviar enlace'}
+                </button>
+            </form>
+        </>
+    ) : (
+        <>
+            <div style={styles.logoContainer}>
+                <h2 style={styles.title}>Entrar</h2>
+                <p style={styles.subtitle}>Inicia sesión para gestionar tu iglesia</p>
+            </div>
+
+            <form onSubmit={handleSubmit} style={styles.form}>
+                {error && <div role="alert" style={styles.error}>{error}</div>}
+
+                <div style={styles.inputGroup}>
+                    <label htmlFor="login-email" style={styles.label}>Correo Electrónico</label>
+                    <input
+                        id="login-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        style={styles.input}
+                        placeholder="ejemplo@iglesia.com"
+                        required
+                    />
+                </div>
+
+                <div style={styles.inputGroup}>
+                    <label htmlFor="login-password" style={styles.label}>Contraseña</label>
+                    <input
+                        id="login-password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        style={styles.input}
+                        placeholder="••••••••"
+                        required
+                    />
+                    <button
+                        type="button"
+                        onClick={() => { setShowForgot(true); setError(''); setMessage(''); }}
+                        style={{ background: 'none', border: 'none', color: '#1F6FB8', fontSize: '13px', fontFamily: 'inherit', textAlign: 'right', cursor: 'pointer', padding: '4px 0' }}
+                    >
+                        ¿Olvidaste tu contraseña?
+                    </button>
+                </div>
+
+                <button type="submit" disabled={loading} className="login-submit">
+                    {loading ? 'Entrando...' : 'Iniciar Sesión'}
+                </button>
+            </form>
+        </>
+    );
 
     return (
-        <div style={styles.container}>
-            <div style={styles.loginCard}>
-                <div style={styles.logoContainer}>
-                    <Calendar size={48} color="#007bff" />
-                    <h1 style={styles.title}>ChurchOrg</h1>
-                    <p style={styles.subtitle}>Inicia sesión para gestionar tu iglesia</p>
+        <div className="login-shell">
+            <aside className="login-art" aria-hidden="false">
+                <div className="login-brand">
+                    <Motif name="soare" color={PALETTE.blueLight} size={34} />
+                    <span>ChurchTeams</span>
                 </div>
-
-                <form onSubmit={handleSubmit} style={styles.form}>
-                    {error && <div style={styles.error}>{error}</div>}
-
-                    <div style={styles.inputGroup}>
-                        <label style={styles.label}>Correo Electrónico</label>
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            style={styles.input}
-                            placeholder="ejemplo@iglesia.com"
-                            required
-                        />
-                    </div>
-
-                    <div style={styles.inputGroup}>
-                        <label style={styles.label}>Contraseña</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            style={styles.input}
-                            placeholder="••••••••"
-                            required
-                        />
-                        <button
-                            type="button"
-                            onClick={() => { setShowForgot(true); setError(''); setMessage(''); }}
-                            style={{ background: 'none', border: 'none', color: '#007bff', fontSize: '13px', textAlign: 'right', cursor: 'pointer', padding: '4px 0' }}
-                        >
-                            ¿Olvidaste tu contraseña?
-                        </button>
-                    </div>
-
-                    <button type="submit" disabled={loading} style={styles.button}>
-                        {loading ? 'Entrando...' : 'Iniciar Sesión'}
-                    </button>
-                </form>
-            </div>
+                <div>
+                    <Band
+                        animate
+                        size={6}
+                        gap={10}
+                        items={[
+                            { motif: 'soare', color: PALETTE.redLight },
+                            { motif: 'rombo', color: PALETTE.blueLight },
+                            { motif: 'flor', color: PALETTE.ocreLight },
+                            { motif: 'brad', color: PALETTE.redLight },
+                            { motif: 'marco', color: PALETTE.blueLight },
+                            { motif: 'zigzag', color: PALETTE.ocreLight },
+                        ]}
+                    />
+                    <h1 className="login-headline">Quién sirve, cuándo y con qué canciones.</h1>
+                    <p className="login-lead">Turnos, equipos y repertorio de la iglesia en un solo sitio, también en el móvil.</p>
+                </div>
+                <span />
+            </aside>
+            <main className="login-form-side">
+                <div style={styles.loginCard}>{form}</div>
+            </main>
         </div>
     );
 };
 
 const styles = {
-    container: {
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        width: '100vw',
-        backgroundColor: '#f8fafc',
-    },
     loginCard: {
-        backgroundColor: 'white',
-        padding: '40px',
-        borderRadius: '16px',
-        boxShadow: '0 10px 25px rgba(0,0,0,0.05)',
         width: '100%',
-        maxWidth: '400px',
+        maxWidth: '380px',
     },
     logoContainer: {
-        textAlign: 'center',
-        marginBottom: '32px',
+        marginBottom: '28px',
     },
     title: {
-        fontSize: '24px',
-        fontWeight: '700',
-        color: '#1e293b',
-        marginTop: '16px',
+        fontSize: '30px',
+        color: '#1D2230',
         marginBottom: '8px',
     },
     subtitle: {
-        color: '#64748b',
-        fontSize: '14px',
+        color: '#566075',
+        fontSize: '15px',
     },
     form: {
         display: 'flex',
@@ -183,41 +196,31 @@ const styles = {
     label: {
         fontSize: '14px',
         fontWeight: '600',
-        color: '#475569',
+        color: '#3E4960',
     },
     input: {
         padding: '12px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #C5CCD8',
         fontSize: '16px',
-        outline: 'none',
-    },
-    button: {
-        backgroundColor: '#007bff',
-        color: 'white',
-        padding: '12px',
-        borderRadius: '8px',
-        border: 'none',
-        fontSize: '16px',
-        fontWeight: '600',
-        cursor: 'pointer',
-        marginTop: '8px',
+        fontFamily: 'inherit',
+        background: 'white',
     },
     error: {
-        backgroundColor: '#fef2f2',
-        color: '#b91c1c',
+        backgroundColor: '#FBEFF0',
+        color: '#8F1D24',
         padding: '12px',
         borderRadius: '8px',
         fontSize: '14px',
-        border: '1px solid #fee2e2',
+        border: '1px solid #F6DDDF',
     },
     success: {
-        backgroundColor: '#f0fdf4',
-        color: '#166534',
+        backgroundColor: '#F1F7FC',
+        color: '#14497F',
         padding: '12px',
         borderRadius: '8px',
         fontSize: '14px',
-        border: '1px solid #dcfce7',
+        border: '1px solid #E3EEF9',
         marginBottom: '16px',
     }
 };

@@ -40,21 +40,21 @@ function PrivacyPolicy() {
   return (
     <main style={{
       minHeight: '100vh',
-      background: '#f8fafc',
-      color: '#1e293b',
+      background: '#F7F9FC',
+      color: '#1D2230',
       padding: '48px 20px',
     }}>
       <article style={{
         maxWidth: '840px',
         margin: '0 auto',
         background: '#ffffff',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         borderRadius: '16px',
         padding: '40px',
         boxShadow: '0 10px 30px rgba(15, 23, 42, 0.08)',
       }}>
         <p style={{
-          color: '#007bff',
+          color: '#1F6FB8',
           fontWeight: 700,
           marginBottom: '12px',
           textTransform: 'uppercase',
@@ -64,7 +64,7 @@ function PrivacyPolicy() {
           Church Teams
         </p>
         <h1 style={{ marginBottom: '12px' }}>Política de privacidad</h1>
-        <p style={{ color: '#64748b', lineHeight: 1.7, marginBottom: '28px' }}>
+        <p style={{ color: '#566075', lineHeight: 1.7, marginBottom: '28px' }}>
           Última actualización: 14 de julio de 2026
         </p>
         <p style={{ lineHeight: 1.7, marginBottom: '28px' }}>
@@ -74,7 +74,7 @@ function PrivacyPolicy() {
         {sections.map((section) => (
           <section key={section.title} style={{ marginTop: '28px' }}>
             <h2 style={{ fontSize: '20px', marginBottom: '10px' }}>{section.title}</h2>
-            <p style={{ color: '#475569', lineHeight: 1.7 }}>{section.content}</p>
+            <p style={{ color: '#3E4960', lineHeight: 1.7 }}>{section.content}</p>
           </section>
         ))}
       </article>

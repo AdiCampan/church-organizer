@@ -39,7 +39,7 @@ const SongPreviewModal = ({ song, arrangementId = null, usage = null, usageUnava
                 <div style={styles.modalHeader}>
                     <div>
                         <h2 style={{ margin: 0 }}>{resolved.title}</h2>
-                        <p style={{ margin: '4px 0 0', color: '#64748b' }}>
+                        <p style={{ margin: '4px 0 0', color: '#566075' }}>
                             {resolved.artist}
                             {resolved.key ? ` • ${t('key')}: ${resolved.key}` : ''}
                             {resolved.arrangement?.name ? ` • ${resolved.arrangement.name}` : ''}
@@ -104,7 +104,7 @@ const SongPreviewModal = ({ song, arrangementId = null, usage = null, usageUnava
                             {resolved.lyrics ? (
                                 <pre style={styles.lyricsText}>{resolved.lyrics}</pre>
                             ) : (
-                                <p style={{ color: '#94a3b8', fontStyle: 'italic' }}>{t('noLyricsAvailable')}</p>
+                                <p style={{ color: '#6B7588', fontStyle: 'italic' }}>{t('noLyricsAvailable')}</p>
                             )}
                         </div>
                     </div>
@@ -114,19 +114,19 @@ const SongPreviewModal = ({ song, arrangementId = null, usage = null, usageUnava
                         <div style={styles.linksGrid}>
                             {resolved.pdfUrl && (
                                 <a href={resolved.pdfUrl} target="_blank" rel="noreferrer" style={styles.linkCard}>
-                                    <FileText size={20} color="#007bff" />
+                                    <FileText size={20} color="#1F6FB8" />
                                     <span>{t('chords')} (PDF)</span>
                                 </a>
                             )}
                             {resolved.mp3Url && (
                                 <a href={resolved.mp3Url} target="_blank" rel="noreferrer" style={styles.linkCard}>
-                                    <Play size={20} color="#007bff" />
+                                    <Play size={20} color="#1F6FB8" />
                                     <span>{t('audio')} (MP3)</span>
                                 </a>
                             )}
                             {resolved.youtubeUrl && (
                                 <a href={resolved.youtubeUrl} target="_blank" rel="noreferrer" style={styles.linkCard}>
-                                    <Youtube size={20} color="#ef4444" />
+                                    <Youtube size={20} color="#B3262E" />
                                     <span>YouTube</span>
                                 </a>
                             )}
@@ -173,14 +173,14 @@ const styles = {
         justifyContent: 'space-between',
         alignItems: 'flex-start',
         marginBottom: '24px',
-        borderBottom: '1px solid #f1f5f9',
+        borderBottom: '1px solid #EEF1F6',
         paddingBottom: '16px'
     },
     closeBtn: {
         background: 'none',
         border: 'none',
         cursor: 'pointer',
-        color: '#64748b'
+        color: '#566075'
     },
     arrangementPicker: {
         display: 'flex',
@@ -191,13 +191,13 @@ const styles = {
     arrangementLabel: {
         fontSize: '12px',
         fontWeight: '700',
-        color: '#94a3b8',
+        color: '#6B7588',
         textTransform: 'uppercase',
     },
     select: {
         padding: '10px 12px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         fontSize: '13px',
         outline: 'none',
         backgroundColor: 'white',
@@ -214,14 +214,14 @@ const styles = {
     usageChip: {
         fontSize: '12px',
         fontWeight: '600',
-        color: '#334155',
-        backgroundColor: '#f1f5f9',
+        color: '#2B3345',
+        backgroundColor: '#EEF1F6',
         borderRadius: '999px',
         padding: '4px 10px',
     },
     emptyUsage: {
         margin: 0,
-        color: '#94a3b8',
+        color: '#6B7588',
         fontSize: '13px',
     },
     usageList: {
@@ -239,13 +239,13 @@ const styles = {
         justifyContent: 'space-between',
         gap: '12px',
         fontSize: '13px',
-        color: '#1e293b',
+        color: '#1D2230',
         padding: '8px 12px',
-        backgroundColor: '#f8fafc',
+        backgroundColor: '#F7F9FC',
         borderRadius: '8px',
     },
     usageEvent: {
-        color: '#64748b',
+        color: '#566075',
         textAlign: 'right',
     },
     modalBody: {
@@ -262,13 +262,13 @@ const styles = {
     sectionTitle: {
         fontSize: '14px',
         fontWeight: '700',
-        color: '#94a3b8',
+        color: '#6B7588',
         textTransform: 'uppercase',
         letterSpacing: '0.05em',
         marginBottom: '12px'
     },
     lyricsContainer: {
-        backgroundColor: '#f8fafc',
+        backgroundColor: '#F7F9FC',
         padding: '20px',
         borderRadius: '12px',
         overflowY: 'auto',
@@ -280,7 +280,7 @@ const styles = {
         fontFamily: 'inherit',
         fontSize: '15px',
         lineHeight: '1.6',
-        color: '#1e293b'
+        color: '#1D2230'
     },
     infoSection: {
         display: 'flex',
@@ -296,10 +296,10 @@ const styles = {
         alignItems: 'center',
         gap: '12px',
         padding: '12px',
-        backgroundColor: '#f8fafc',
+        backgroundColor: '#F7F9FC',
         borderRadius: '10px',
         textDecoration: 'none',
-        color: '#1e293b',
+        color: '#1D2230',
         fontSize: '14px',
         fontWeight: '600',
         transition: 'all 0.2s ease'

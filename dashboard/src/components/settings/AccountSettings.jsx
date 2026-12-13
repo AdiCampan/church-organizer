@@ -101,13 +101,13 @@ const AccountSettings = () => {
 
 
             {error && (
-                <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#fef2f2', color: '#b91c1c', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
+                <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#FBEFF0', color: '#8F1D24', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
                     <AlertCircle size={18} /> {error}
                 </div>
             )}
 
             {success && (
-                <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#f0fdf4', color: '#166534', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
+                <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#F1F7FC', color: '#14497F', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
                     <CheckCircle size={18} /> {success}
                 </div>
             )}
@@ -115,7 +115,7 @@ const AccountSettings = () => {
             {/* Profile Info */}
             <div className="card" style={{ marginBottom: '24px' }}>
                 <h4 style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <User size={18} color="#3b82f6" /> {t('personalInfo')}
+                    <User size={18} color="#1F6FB8" /> {t('personalInfo')}
                 </h4>
                 <form onSubmit={handleUpdateProfile} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={styles.inputGroup}>
@@ -131,7 +131,7 @@ const AccountSettings = () => {
                     <div style={styles.inputGroup}>
                         <label style={styles.label}>{t('phone')}</label>
                         <div style={{ position: 'relative' }}>
-                            <Phone size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                            <Phone size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#6B7588' }} />
                             <input
                                 type="tel"
                                 value={profile.phone}
@@ -151,9 +151,9 @@ const AccountSettings = () => {
             {/* Password Change */}
             <div className="card">
                 <h4 style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Lock size={18} color="#ef4444" /> {t('changePassword')}
+                    <Lock size={18} color="#B3262E" /> {t('changePassword')}
                 </h4>
-                <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '16px' }}>
+                <p style={{ fontSize: '12px', color: '#566075', marginBottom: '16px' }}>
                     {t('securityPasswordNotice')}
                 </p>
                 <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -187,7 +187,7 @@ const AccountSettings = () => {
                             required
                         />
                     </div>
-                    <button type="submit" className="btn-primary" disabled={passLoading} style={{ alignSelf: 'flex-start', backgroundColor: '#ef4444' }}>
+                    <button type="submit" className="btn-primary" disabled={passLoading} style={{ alignSelf: 'flex-start', backgroundColor: '#B3262E' }}>
                         {passLoading ? `${t('updating')}...` : t('changePassword')}
                     </button>
                 </form>
@@ -205,12 +205,12 @@ const styles = {
     label: {
         fontSize: '13px',
         fontWeight: '600',
-        color: '#475569',
+        color: '#3E4960',
     },
     input: {
         padding: '10px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         fontSize: '14px',
         outline: 'none',
         width: '100%',

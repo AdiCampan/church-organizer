@@ -16,6 +16,8 @@ import Songs from './pages/Songs';
 import Announcements from './pages/Announcements';
 import Settings from './pages/Settings';
 import { useLanguage } from './useLanguage';
+import { Motif } from './design/Motif.jsx';
+import { PALETTE } from './design/motifs.js';
 
 const APP_VERSION = "1.0.6";
 
@@ -37,7 +39,7 @@ const styles = {
     fontFamily: 'monospace'
   },
   debugButton: {
-    backgroundColor: '#ef4444',
+    backgroundColor: '#B3262E',
     border: 'none',
     color: 'white',
     padding: '4px 8px',
@@ -129,31 +131,24 @@ function App() {
         alignItems: 'center',
         height: '100vh',
         fontFamily: 'sans-serif',
-        backgroundColor: '#f8fafc'
+        backgroundColor: '#F7F9FC'
       }}>
-        <div className="loader" style={{
-          border: '4px solid #f3f3f3',
-          borderTop: '4px solid #3b82f6',
-          borderRadius: '50%',
-          width: '40px',
-          height: '40px',
-          animation: 'spin 1s linear infinite',
-          marginBottom: '20px'
-        }}></div>
-        <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
-        <p style={{ color: '#64748b', fontWeight: '500' }}>{t('loading')}</p>
-        <p style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>{t('version')} {APP_VERSION}</p>
+        <div className="pulse-soft" style={{ marginBottom: '20px' }}>
+          <Motif name="soare" color={PALETTE.blue} size={44} />
+        </div>
+        <p style={{ color: '#566075', fontWeight: '500' }}>{t('loading')}</p>
+        <p style={{ fontSize: '11px', color: '#6B7588', marginTop: '4px' }}>{t('version')} {APP_VERSION}</p>
 
         <div style={{ marginTop: '30px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
           <button
             onClick={() => setLoading(false)}
-            style={{ fontSize: '13px', background: 'none', border: '1px solid #e2e8f0', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', color: '#475569' }}
+            style={{ fontSize: '13px', background: 'none', border: '1px solid #DDE2EA', padding: '8px 16px', borderRadius: '6px', cursor: 'pointer', color: '#3E4960' }}
           >
             {t('enterAnyway')}
           </button>
           <button
             onClick={handleManualReset}
-            style={{ fontSize: '12px', background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', textDecoration: 'underline', display: 'flex', alignItems: 'center', gap: '4px' }}
+            style={{ fontSize: '12px', background: 'none', border: 'none', cursor: 'pointer', color: '#B3262E', textDecoration: 'underline', display: 'flex', alignItems: 'center', gap: '4px' }}
           >
             <RefreshCw size={14} /> {t('clearSession')}
           </button>
@@ -191,8 +186,8 @@ function App() {
         {/* Sidebar */}
         <nav className="sidebar">
           <div className="logo">
-            <Calendar size={28} />
-            <span> CHURCH-TEAMS</span>
+            <Motif name="soare" color={PALETTE.blueLight} size={30} />
+            <span>ChurchTeams</span>
           </div>
 
           <div className="nav-links">
@@ -234,11 +229,11 @@ function App() {
         <main className="main-content">
           <header className="header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <h2 style={{ margin: 0, fontSize: '18px', color: '#1e293b' }}>{t('hello')}, {userProfile?.name || user.email?.split('@')[0]}</h2>
-              <span style={{ fontSize: '13px', color: '#64748b' }}>{t('admin')}</span>
+              <h2 style={{ margin: 0, fontSize: '19px', color: '#1D2230' }}>{t('hello')}, {userProfile?.name || user.email?.split('@')[0]}</h2>
+              <span style={{ fontSize: '13px', color: '#566075' }}>{t('admin')}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div className="language-switcher" style={{ display: 'flex', gap: '4px', backgroundColor: '#f1f5f9', padding: '4px', borderRadius: '8px' }}>
+              <div className="language-switcher" style={{ display: 'flex', gap: '4px', backgroundColor: '#EEF1F6', padding: '4px', borderRadius: '8px' }}>
                 {['es', 'ro', 'en'].map((lang) => (
                   <button
                     key={lang}
@@ -252,7 +247,7 @@ function App() {
                       cursor: 'pointer',
                       textTransform: 'uppercase',
                       backgroundColor: language === lang ? 'white' : 'transparent',
-                      color: language === lang ? '#007bff' : '#64748b',
+                      color: language === lang ? '#1F6FB8' : '#566075',
                       boxShadow: language === lang ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                     }}
                   >

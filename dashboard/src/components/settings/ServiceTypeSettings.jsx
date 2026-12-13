@@ -237,7 +237,7 @@ const ServiceTypeSettings = () => {
                                 style={styles.input}
                             />
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <label style={{ fontSize: '12px', color: '#64748b' }}>{t('defaultStartTime')}:</label>
+                                <label style={{ fontSize: '12px', color: '#566075' }}>{t('defaultStartTime')}:</label>
                                 <input
                                     type="time"
                                     value={newType.defaultStartTime}
@@ -246,7 +246,7 @@ const ServiceTypeSettings = () => {
                                 />
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <label style={{ fontSize: '12px', color: '#64748b' }}>{t('dayOfWeek')}:</label>
+                                <label style={{ fontSize: '12px', color: '#566075' }}>{t('dayOfWeek')}:</label>
                                 <select
                                     value={newType.dayOfWeek}
                                     onChange={e => setNewType({ ...newType, dayOfWeek: e.target.value })}
@@ -258,7 +258,7 @@ const ServiceTypeSettings = () => {
                                     ))}
                                 </select>
                             </div>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748b' }}>
+                            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#566075' }}>
                                 <input
                                     type="checkbox"
                                     checked={newType.isRehearsal}
@@ -267,7 +267,7 @@ const ServiceTypeSettings = () => {
                                 {t('rehearsalServiceType')}
                             </label>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <label style={{ fontSize: '12px', color: '#64748b' }}>{t('location')}:</label>
+                                <label style={{ fontSize: '12px', color: '#566075' }}>{t('location')}:</label>
                                 <select
                                     value={newType.locationId || ''}
                                     onChange={e => setNewType({ ...newType, locationId: e.target.value, location: getLocationName(e.target.value) })}
@@ -281,8 +281,8 @@ const ServiceTypeSettings = () => {
                             </div>
 
                             <div style={styles.actions}>
-                                <button onClick={handleAdd} style={{ ...styles.actionBtn, color: '#166534' }}><Check size={18} /></button>
-                                <button onClick={() => setIsAdding(false)} style={{ ...styles.actionBtn, color: '#ef4444' }}><X size={18} /></button>
+                                <button onClick={handleAdd} style={{ ...styles.actionBtn, color: '#14497F' }}><Check size={18} /></button>
+                                <button onClick={() => setIsAdding(false)} style={{ ...styles.actionBtn, color: '#B3262E' }}><X size={18} /></button>
                             </div>
                         </div>
 
@@ -350,7 +350,7 @@ const ServiceTypeSettings = () => {
                                         style={styles.input}
                                     />
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <label style={{ fontSize: '12px', color: '#64748b' }}>{t('defaultStartTime')}:</label>
+                                        <label style={{ fontSize: '12px', color: '#566075' }}>{t('defaultStartTime')}:</label>
                                         <input
                                             type="time"
                                             value={editType.defaultStartTime}
@@ -359,7 +359,7 @@ const ServiceTypeSettings = () => {
                                         />
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <label style={{ fontSize: '12px', color: '#64748b' }}>{t('dayOfWeek')}:</label>
+                                        <label style={{ fontSize: '12px', color: '#566075' }}>{t('dayOfWeek')}:</label>
                                         <select
                                             value={editType.dayOfWeek}
                                             onChange={e => setEditType({ ...editType, dayOfWeek: e.target.value })}
@@ -371,7 +371,7 @@ const ServiceTypeSettings = () => {
                                             ))}
                                         </select>
                                     </div>
-                                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748b' }}>
+                                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#566075' }}>
                                         <input
                                             type="checkbox"
                                             checked={Boolean(editType.isRehearsal)}
@@ -380,7 +380,7 @@ const ServiceTypeSettings = () => {
                                         {t('rehearsalServiceType')}
                                     </label>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                <label style={{ fontSize: '12px', color: '#64748b' }}>{t('location')}:</label>
+                                <label style={{ fontSize: '12px', color: '#566075' }}>{t('location')}:</label>
                                 <select
                                     value={editType.locationId || ''}
                                     onChange={e => setEditType({ ...editType, locationId: e.target.value, location: getLocationName(e.target.value) })}
@@ -393,8 +393,8 @@ const ServiceTypeSettings = () => {
                                 </select>
                             </div>
                             <div style={styles.actions}>
-                                        <button onClick={() => handleUpdate(type.id, editType)} style={{ ...styles.actionBtn, color: '#166534' }}><Check size={18} /></button>
-                                        <button onClick={() => { setEditingId(null); setEditType(null); }} style={{ ...styles.actionBtn, color: '#ef4444' }}><X size={18} /></button>
+                                        <button onClick={() => handleUpdate(type.id, editType)} style={{ ...styles.actionBtn, color: '#14497F' }}><Check size={18} /></button>
+                                        <button onClick={() => { setEditingId(null); setEditType(null); }} style={{ ...styles.actionBtn, color: '#B3262E' }}><X size={18} /></button>
                                     </div>
                                 </div>
 
@@ -443,26 +443,26 @@ const ServiceTypeSettings = () => {
                                         <span style={{ fontWeight: '500' }}>{type.name}</span>
                                     </div>
                                     {type.dayOfWeek !== undefined && type.dayOfWeek !== '' && (
-                                        <div style={{ fontSize: '12px', color: '#94a3b8', paddingLeft: '28px', marginTop: '-4px' }}>
+                                        <div style={{ fontSize: '12px', color: '#6B7588', paddingLeft: '28px', marginTop: '-4px' }}>
                                             {t('dayOfWeek')}: {days.find(d => d.id === type.dayOfWeek)?.name}
                                             {type.defaultStartTime && ` @ ${type.defaultStartTime}`}
                                         </div>
                                     )}
                                     {type.locationId && (
-                                        <div style={{ fontSize: '12px', color: '#94a3b8', paddingLeft: '28px', marginTop: '-4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                        <div style={{ fontSize: '12px', color: '#6B7588', paddingLeft: '28px', marginTop: '-4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                             <MapPin size={10} /> 
                                             {locations.find(l => l.id === type.locationId)?.name || ''}
                                         </div>
                                     )}
                                     {type.isRehearsal && (
-                                        <div style={{ fontSize: '12px', color: '#007bff', paddingLeft: '28px', marginTop: '-4px', fontWeight: '600' }}>
+                                        <div style={{ fontSize: '12px', color: '#1F6FB8', paddingLeft: '28px', marginTop: '-4px', fontWeight: '600' }}>
                                             {t('rehearsalServiceType')}
                                         </div>
                                     )}
                                     {type.requiredTeams?.length > 0 && (
                                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '28px' }}>
                                             {type.requiredTeams.map(rt => (
-                                                <div key={rt.teamId} style={{ fontSize: '12px', color: '#64748b', backgroundColor: '#f1f5f9', padding: '2px 8px', borderRadius: '4px' }}>
+                                                <div key={rt.teamId} style={{ fontSize: '12px', color: '#566075', backgroundColor: '#EEF1F6', padding: '2px 8px', borderRadius: '4px' }}>
                                                     <strong>{rt.teamName}:</strong> {rt.positions.join(', ')}
                                                 </div>
                                             ))}
@@ -471,7 +471,7 @@ const ServiceTypeSettings = () => {
                                 </div>
                                 <div style={styles.actions}>
                                     <button onClick={() => { setEditingId(type.id); setEditType({ ...type, defaultStartTime: type.defaultStartTime || '', dayOfWeek: type.dayOfWeek || '', locationId: type.locationId || '', location: type.location || getLocationName(type.locationId), isRehearsal: Boolean(type.isRehearsal), requiredTeams: type.requiredTeams || [] }); }} style={styles.actionBtn}><Edit2 size={16} /></button>
-                                    <button onClick={() => handleDelete(type.id)} style={{ ...styles.actionBtn, color: '#ef4444' }}><Trash2 size={16} /></button>
+                                    <button onClick={() => handleDelete(type.id)} style={{ ...styles.actionBtn, color: '#B3262E' }}><Trash2 size={16} /></button>
                                 </div>
                             </>
                         )}
@@ -479,7 +479,7 @@ const ServiceTypeSettings = () => {
                 ))}
 
                 {!loading && types.length === 0 && !isAdding && (
-                    <p style={{ color: '#94a3b8', fontStyle: 'italic', padding: '20px', textAlign: 'center' }}>
+                    <p style={{ color: '#6B7588', fontStyle: 'italic', padding: '20px', textAlign: 'center' }}>
                         {t('noServiceTypes')}
                     </p>
                 )}
@@ -492,21 +492,21 @@ const ServiceTypeSettings = () => {
 const styles = {
     container: { maxWidth: '800px' },
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' },
-    addBtn: { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', backgroundColor: '#eff6ff', color: '#3b82f6', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
+    addBtn: { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', backgroundColor: '#E3EEF9', color: '#1F6FB8', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
     list: { display: 'flex', flexDirection: 'column', gap: '12px' },
-    row: { display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' },
-    input: { flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' },
+    row: { display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: 'white', border: '1px solid #DDE2EA', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' },
+    input: { flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #C5CCD8', fontSize: '14px', outline: 'none' },
     colorPicker: { display: 'flex', gap: '6px' },
     colorSwatch: { width: '20px', height: '20px', borderRadius: '50%', cursor: 'pointer' },
     actions: { display: 'flex', gap: '8px' },
-    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#64748b' },
-    teamsSection: { marginTop: '16px', borderTop: '1px solid #e2e8f0', paddingTop: '16px' },
-    sectionTitle: { fontSize: '14px', fontWeight: '600', marginBottom: '12px', color: '#475569' },
+    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#566075' },
+    teamsSection: { marginTop: '16px', borderTop: '1px solid #DDE2EA', paddingTop: '16px' },
+    sectionTitle: { fontSize: '14px', fontWeight: '600', marginBottom: '12px', color: '#3E4960' },
     teamsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '16px' },
-    teamSelector: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', backgroundColor: '#f8fafc', borderRadius: '8px' },
+    teamSelector: { display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', backgroundColor: '#F7F9FC', borderRadius: '8px' },
     teamLabel: { fontSize: '13px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' },
     positionsGrid: { display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '22px' },
-    positionLabel: { fontSize: '12px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }
+    positionLabel: { fontSize: '12px', color: '#566075', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }
 };
 
 export default ServiceTypeSettings;

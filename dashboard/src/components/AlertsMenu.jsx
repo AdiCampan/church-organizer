@@ -66,9 +66,9 @@ const AlertsMenu = () => {
 
     const getIcon = (type) => {
         switch (type) {
-            case 'assignment_declined': return <UserX size={16} color="#ef4444" />;
-            case 'blockout_created': return <Calendar size={16} color="#f59e0b" />;
-            default: return <Info size={16} color="#3b82f6" />;
+            case 'assignment_declined': return <UserX size={16} color="#B3262E" />;
+            case 'blockout_created': return <Calendar size={16} color="#B7791F" />;
+            default: return <Info size={16} color="#1F6FB8" />;
         }
     };
 
@@ -109,7 +109,7 @@ const AlertsMenu = () => {
                 {`
                     @keyframes bell-pulse {
                         0% { transform: scale(1); }
-                        50% { transform: scale(1.1); color: #3b82f6; }
+                        50% { transform: scale(1.1); color: #1F6FB8; }
                         100% { transform: scale(1); }
                     }
                     .bell-active {
@@ -122,7 +122,7 @@ const AlertsMenu = () => {
                 style={{ cursor: 'pointer', position: 'relative', display: 'flex', alignItems: 'center' }}
                 className={notifications.length > 0 ? 'bell-active' : ''}
             >
-                <Bell size={28} color={notifications.length > 0 ? "#3b82f6" : "#64748b"} />
+                <Bell size={28} color={notifications.length > 0 ? "#1F6FB8" : "#566075"} />
                 {notifications.length > 0 && (
                     <div style={styles.badge}>
                         {notifications.length > 9 ? '9+' : notifications.length}
@@ -133,7 +133,7 @@ const AlertsMenu = () => {
             {showDropdown && (
                 <div style={styles.dropdown}>
                     <div style={styles.header}>
-                        <h4 style={{ margin: 0, fontSize: '14px', color: '#1e293b' }}>{t('notifications')}</h4>
+                        <h4 style={{ margin: 0, fontSize: '14px', color: '#1D2230' }}>{t('notifications')}</h4>
                         {notifications.length > 0 && (
                             <button onClick={handleDismissAll} style={styles.clearBtn}>
                                 {t('clearAll')}
@@ -144,7 +144,7 @@ const AlertsMenu = () => {
                     <div style={styles.list}>
                         {notifications.length === 0 ? (
                             <div style={styles.empty}>
-                                <Bell size={24} color="#cbd5e1" />
+                                <Bell size={24} color="#C5CCD8" />
                                 <p>{t('noNewNotifications')}</p>
                             </div>
                         ) : (
@@ -176,7 +176,7 @@ const styles = {
         position: 'absolute',
         top: '-5px',
         right: '-5px',
-        backgroundColor: '#ef4444',
+        backgroundColor: '#B3262E',
         color: 'white',
         fontSize: '10px',
         fontWeight: 'bold',
@@ -197,22 +197,22 @@ const styles = {
         backgroundColor: 'white',
         borderRadius: '12px',
         boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         zIndex: 1000,
         overflow: 'hidden'
     },
     header: {
         padding: '12px 16px',
-        borderBottom: '1px solid #f1f5f9',
+        borderBottom: '1px solid #EEF1F6',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        backgroundColor: '#f8fafc'
+        backgroundColor: '#F7F9FC'
     },
     clearBtn: {
         background: 'none',
         border: 'none',
-        color: '#64748b',
+        color: '#566075',
         fontSize: '12px',
         cursor: 'pointer',
         textDecoration: 'underline'
@@ -223,12 +223,12 @@ const styles = {
     },
     item: {
         padding: '12px 16px',
-        borderBottom: '1px solid #f1f5f9',
+        borderBottom: '1px solid #EEF1F6',
         display: 'flex',
         gap: '12px',
         position: 'relative',
         transition: 'background 0.2s',
-        ':hover': { backgroundColor: '#f8fafc' }
+        ':hover': { backgroundColor: '#F7F9FC' }
     },
     iconBox: {
         marginTop: '2px'
@@ -241,15 +241,15 @@ const styles = {
     itemTitle: {
         fontSize: '13px',
         fontWeight: '600',
-        color: '#1e293b'
+        color: '#1D2230'
     },
     time: {
         fontSize: '11px',
-        color: '#94a3b8'
+        color: '#6B7588'
     },
     notifContent: {
         fontSize: '13px',
-        color: '#475569',
+        color: '#3E4960',
         lineHeight: '1.4'
     },
     notifText: {
@@ -259,12 +259,12 @@ const styles = {
         margin: '4px 0 0 0',
         fontStyle: 'italic',
         fontSize: '12px',
-        color: '#64748b'
+        color: '#566075'
     },
     dismissBtn: {
         background: 'none',
         border: 'none',
-        color: '#cbd5e1',
+        color: '#C5CCD8',
         cursor: 'pointer',
         padding: '0',
         height: 'fit-content'
@@ -275,7 +275,7 @@ const styles = {
         flexDirection: 'column',
         alignItems: 'center',
         gap: '12px',
-        color: '#94a3b8',
+        color: '#6B7588',
         fontSize: '14px'
     }
 };
