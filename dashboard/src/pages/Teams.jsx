@@ -3,13 +3,14 @@ import { db } from '../firebase';
 import { collection, addDoc, getDocs, query, orderBy, doc, updateDoc, arrayUnion, arrayRemove, deleteDoc } from 'firebase/firestore';
 import { Users, Plus, Search, Info, X, Check, UserPlus, Pencil, Trash2 } from 'lucide-react';
 import { useLanguage } from '../useLanguage';
+import { TeamTile } from '../design/Motif.jsx';
 
 
 const LeaderSelector = ({ leaders, candidates, onChange, t }) => (
     <div style={styles.inputGroup}>
         <label>{t('teamLeaders')}</label>
         {candidates.length === 0 ? (
-            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>{t('noLeaderCandidates')}</p>
+            <p style={{ fontSize: '13px', color: '#566075', margin: 0 }}>{t('noLeaderCandidates')}</p>
         ) : (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {candidates.map(candidate => {
@@ -28,8 +29,8 @@ const LeaderSelector = ({ leaders, candidates, onChange, t }) => (
                             aria-pressed={isSelected}
                             style={{
                                 padding: '6px 12px', borderRadius: '16px', fontSize: '12px', cursor: 'pointer', fontWeight: '600', border: 'none',
-                                backgroundColor: isSelected ? '#007bff' : '#e2e8f0',
-                                color: isSelected ? 'white' : '#475569'
+                                backgroundColor: isSelected ? '#1F6FB8' : '#DDE2EA',
+                                color: isSelected ? 'white' : '#3E4960'
                             }}>
                             {candidate.name}
                         </button>
@@ -205,7 +206,7 @@ const Teams = () => {
             {showAddForm && (
                 <div className="card" style={{ marginBottom: '24px', maxWidth: '600px' }}>
                     <h3>{t('createTeamTitle')}</h3>
-                    <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '20px' }}>
+                    <p style={{ color: '#566075', fontSize: '14px', marginBottom: '20px' }}>
                         {t('teamsDescription')}
                     </p>
                     <form onSubmit={handleAddTeam} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -253,7 +254,7 @@ const Teams = () => {
             )}
 
             {editingTeamData && (
-                <div ref={editFormRef} className="card" style={{ marginBottom: '24px', maxWidth: '600px', border: '1px solid #3b82f6' }}>
+                <div ref={editFormRef} className="card" style={{ marginBottom: '24px', maxWidth: '600px', border: '1px solid #1F6FB8' }}>
                     <h3>{t('editTeam')}</h3>
                     <form onSubmit={handleUpdateTeam} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <div style={styles.inputGroup}>
@@ -301,15 +302,18 @@ const Teams = () => {
                 {teams.map(team => (
                     <div key={team.id} className="card" style={styles.teamCard}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                            <div>
-                                <h3 style={{ margin: 0 }}>{team.name}</h3>
-                                <p style={styles.teamDescription}>{team.description}</p>
+                            <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                                <TeamTile team={team} size={44} radius={11} />
+                                <div>
+                                    <h3 style={{ margin: 0 }}>{team.name}</h3>
+                                    <p style={styles.teamDescription}>{team.description}</p>
+                                </div>
                             </div>
                              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '-5px', gap: '8px' }}>
-                                <button onClick={() => openEditModal(team)} style={{ ...styles.btnAction, color: '#94a3b8' }} title={t('edit')}>
+                                <button onClick={() => openEditModal(team)} style={{ ...styles.btnAction, color: '#6B7588' }} title={t('edit')}>
                                     <Pencil size={16} />
                                 </button>
-                                <button onClick={() => handleDeleteTeam(team.id, team.name)} style={{ ...styles.btnAction, color: '#ef4444' }} title={t('delete')}>
+                                <button onClick={() => handleDeleteTeam(team.id, team.name)} style={{ ...styles.btnAction, color: '#B3262E' }} title={t('delete')}>
                                     <Trash2 size={16} />
                                 </button>
                                     <div style={styles.memberCount}>
@@ -354,7 +358,7 @@ const Teams = () => {
                         {editingTeam === team.id && (
                             <div style={styles.memberSelection}>
                                 <div style={styles.searchBox}>
-                                    <Search size={14} color="#64748b" />
+                                    <Search size={14} color="#566075" />
                                     <input
                                         type="text"
                                         placeholder={t('searchPerson')}
@@ -372,10 +376,10 @@ const Teams = () => {
                                                     <div style={styles.miniAvatar}>{person.name.charAt(0)}</div>
                                                     <div>
                                                         <div style={{ fontSize: '13px', fontWeight: '600' }}>{person.name}</div>
-                                                        <div style={{ fontSize: '11px', color: '#64748b' }}>{person.email}</div>
+                                                        <div style={{ fontSize: '11px', color: '#566075' }}>{person.email}</div>
                                                     </div>
                                                 </div>
-                                                <div style={{ ...styles.checkbox, backgroundColor: isMember ? '#007bff' : 'transparent', borderColor: isMember ? '#007bff' : '#cbd5e1' }}>
+                                                <div style={{ ...styles.checkbox, backgroundColor: isMember ? '#1F6FB8' : 'transparent', borderColor: isMember ? '#1F6FB8' : '#C5CCD8' }}>
                                                     {isMember && <Check size={12} color="white" />}
                                                 </div>
                                             </div>
@@ -394,23 +398,23 @@ const Teams = () => {
 const styles = {
     grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '24px' },
     teamCard: { display: 'flex', flexDirection: 'column', gap: '12px' },
-    teamDescription: { fontSize: '13px', color: '#64748b', marginTop: '4px', lineHeight: '1.4' },
-    memberCount: { display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '700', color: '#007bff', backgroundColor: '#eff6ff', padding: '4px 10px', borderRadius: '100px' },
+    teamDescription: { fontSize: '13px', color: '#566075', marginTop: '4px', lineHeight: '1.4' },
+    memberCount: { display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', fontWeight: '700', color: '#1F6FB8', backgroundColor: '#E3EEF9', padding: '4px 10px', borderRadius: '100px' },
     positionsList: { display: 'flex', flexWrap: 'wrap', gap: '6px' },
-    positionBadge: { fontSize: '11px', backgroundColor: '#f1f5f9', color: '#475569', padding: '3px 8px', borderRadius: '6px', fontWeight: '500' },
-    cardFooter: { marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' },
-    btnAction: { background: 'none', border: 'none', color: '#007bff', fontSize: '13px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0' },
+    positionBadge: { fontSize: '11px', backgroundColor: '#EEF1F6', color: '#3E4960', padding: '3px 8px', borderRadius: '6px', fontWeight: '500' },
+    cardFooter: { marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #EEF1F6' },
+    btnAction: { background: 'none', border: 'none', color: '#1F6FB8', fontSize: '13px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0' },
     inputGroup: { display: 'flex', flexDirection: 'column', gap: '6px' },
-    input: { padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '14px', outline: 'none' },
-    btnSecondary: { padding: '10px 20px', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: 'white', fontWeight: '600', cursor: 'pointer' },
+    input: { padding: '10px', borderRadius: '8px', border: '1px solid #DDE2EA', fontSize: '14px', outline: 'none' },
+    btnSecondary: { padding: '10px 20px', borderRadius: '8px', border: '1px solid #DDE2EA', backgroundColor: 'white', fontWeight: '600', cursor: 'pointer' },
 
     // Member selection styles
-    memberSelection: { marginTop: '12px', padding: '16px', backgroundColor: '#f8fafc', borderRadius: '12px', maxHeight: '300px', display: 'flex', flexDirection: 'column', gap: '12px' },
-    searchBox: { display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'white', padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' },
+    memberSelection: { marginTop: '12px', padding: '16px', backgroundColor: '#F7F9FC', borderRadius: '12px', maxHeight: '300px', display: 'flex', flexDirection: 'column', gap: '12px' },
+    searchBox: { display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'white', padding: '8px 12px', borderRadius: '8px', border: '1px solid #DDE2EA' },
     searchInput: { border: 'none', outline: 'none', fontSize: '13px', flex: 1 },
     peopleList: { overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '4px' },
     personRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', borderRadius: '8px', cursor: 'pointer', transition: 'background 0.2s' },
-    miniAvatar: { width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700' },
+    miniAvatar: { width: '28px', height: '28px', borderRadius: '50%', backgroundColor: '#DDE2EA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700' },
     checkbox: { width: '18px', height: '18px', borderRadius: '4px', border: '2px solid', display: 'flex', alignItems: 'center', justifyContent: 'center' },
 
     membersGrid: {
@@ -419,11 +423,11 @@ const styles = {
         gap: '4px',
         marginTop: '12px',
         paddingTop: '12px',
-        borderTop: '1px solid #f1f5f9'
+        borderTop: '1px solid #EEF1F6'
     },
     memberListItem: {
         fontSize: '11px',
-        color: '#64748b',
+        color: '#566075',
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis'

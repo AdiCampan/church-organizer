@@ -102,7 +102,7 @@ const RoleSettings = () => {
                                 value={newRole.name}
                                 onChange={e => setNewRole({ ...newRole, name: e.target.value })}
                                 required
-                                style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #e2e8f0' }}
+                                style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #DDE2EA' }}
                             />
                             <button type="submit" className="btn-primary"><Plus size={16} /> {t('add')}</button>
                         </div>
@@ -113,7 +113,7 @@ const RoleSettings = () => {
                             value={newRole.permissions}
                             onChange={e => setNewRole({ ...newRole, permissions: e.target.value })}
                             rows={2}
-                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #e2e8f0' }}
+                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #DDE2EA' }}
                         />
                         <button type="button" onClick={() => setShowForm(false)} style={styles.btnSecondary}>{t('cancel')}</button>
                     </form>
@@ -131,7 +131,7 @@ const RoleSettings = () => {
                             value={editingRole.name}
                             onChange={e => setEditingRole({ ...editingRole, name: e.target.value })}
                             required
-                            style={{ padding: '8px', borderRadius: '4px', border: '1px solid #e2e8f0' }}
+                            style={{ padding: '8px', borderRadius: '4px', border: '1px solid #DDE2EA' }}
                         />
                         <textarea
                             placeholder={`${t('permissions')} (${t('commaSeparated')})`}
@@ -139,7 +139,7 @@ const RoleSettings = () => {
                             value={editingRole.permissions}
                             onChange={e => setEditingRole({ ...editingRole, permissions: e.target.value })}
                             rows={2}
-                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #e2e8f0' }}
+                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #DDE2EA' }}
                         />
                         <div style={{ display: 'flex', gap: '8px' }}>
                             <button type="submit" className="btn-primary">{t('update')}</button>
@@ -158,10 +158,10 @@ const RoleSettings = () => {
                 </div>
 
                 {roles.map(role => (
-                    <div key={role.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #e2e8f0' }}>
+                    <div key={role.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #DDE2EA' }}>
                         <div>
                             <strong>{role.name}</strong>
-                            <p style={{ margin: 0, fontSize: '12px', color: '#64748b' }}>{role.permissions?.join(', ')}</p>
+                            <p style={{ margin: 0, fontSize: '12px', color: '#566075' }}>{role.permissions?.join(', ')}</p>
                         </div>
                         <div>
                             <button type="button" onClick={e => handleEditRole(e, role)} style={styles.btnAction}><Edit2 size={16} /></button>
@@ -175,10 +175,10 @@ const RoleSettings = () => {
 };
 
 const styles = {
-    btnPrimary: { padding: '6px 12px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '4px', border: 'none', cursor: 'pointer' },
-    btnSecondary: { padding: '6px 12px', backgroundColor: 'white', color: '#475569', border: '1px solid #e2e8f0', borderRadius: '4px', cursor: 'pointer' },
+    btnPrimary: { padding: '6px 12px', backgroundColor: '#1F6FB8', color: 'white', borderRadius: '4px', border: 'none', cursor: 'pointer' },
+    btnSecondary: { padding: '6px 12px', backgroundColor: 'white', color: '#3E4960', border: '1px solid #DDE2EA', borderRadius: '4px', cursor: 'pointer' },
     btnAction: { background: 'none', border: 'none', cursor: 'pointer', marginRight: '8px' },
-    deleteBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#cbd5e1' },
+    deleteBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#C5CCD8' },
 };
 
 export default RoleSettings;

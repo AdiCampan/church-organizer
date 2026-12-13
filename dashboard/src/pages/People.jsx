@@ -156,7 +156,7 @@ const People = () => {
             {showAddForm && (
                 <div className="card" style={{ marginBottom: '24px', maxWidth: '500px' }}>
                     <h3>{t('newPerson')}</h3>
-                    <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '16px' }}>
+                    <p style={{ fontSize: '12px', color: '#566075', marginBottom: '16px' }}>
                         {t('peopleDescription')}
                     </p>
                     <form onSubmit={handleAddPerson} style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -206,7 +206,7 @@ const People = () => {
 
             <div className="card">
                 <div style={{ position: 'relative', marginBottom: '20px' }}>
-                    <Search size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                    <Search size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#6B7588' }} />
                     <input
                         type="text"
                         placeholder={t('searchPeople')}
@@ -229,7 +229,7 @@ const People = () => {
                     <tbody>
                         {filteredPeople.length === 0 ? (
                             <tr>
-                                <td colSpan="5" style={{ textAlign: 'center', padding: '32px', color: '#64748b' }}>
+                                <td colSpan="5" style={{ textAlign: 'center', padding: '32px', color: '#566075' }}>
                                     {t('noPeople')}
                                 </td>
                             </tr>
@@ -245,7 +245,7 @@ const People = () => {
                                         </div>
                                     </td>
                                     <td style={styles.td}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#64748b' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#566075' }}>
                                             <Mail size={14} />
                                             {person.email}
                                         </div>
@@ -253,8 +253,8 @@ const People = () => {
                                     <td style={styles.td}>
                                         <span style={{
                                             ...styles.badge,
-                                            backgroundColor: person.role === 'admin' ? '#fee2e2' : person.role === 'leader' ? '#e0e7ff' : '#f1f5f9',
-                                            color: person.role === 'admin' ? '#991b1b' : person.role === 'leader' ? '#3730a3' : '#475569'
+                                            backgroundColor: person.role === 'admin' ? '#F6DDDF' : person.role === 'leader' ? '#E3EEF9' : '#EEF1F6',
+                                            color: person.role === 'admin' ? '#8F1D24' : person.role === 'leader' ? '#14497F' : '#3E4960'
                                         }}>
                                             {person.role === 'admin' ? t('admin_role') : person.role === 'leader' ? (t('admin_role') === 'Administrador' ? 'Líder' : (t('admin_role') === 'Administrator' ? 'Lider' : 'Leader')) : t('volunteer')}
                                         </span>
@@ -262,12 +262,12 @@ const People = () => {
                                     <td style={styles.td}>
                                         {/* Status Badge */}
                                         {isUnavailableToday(person.blockoutDates) ? (
-                                            <div style={{ ...styles.statusBadge, backgroundColor: '#fee2e2', color: '#991b1b' }}>
+                                            <div style={{ ...styles.statusBadge, backgroundColor: '#F6DDDF', color: '#8F1D24' }}>
                                                 <CalendarX size={12} /> {t('unavailableToday')}
                                             </div>
                                         ) : (
-                                            <div style={{ ...styles.statusBadge, backgroundColor: '#dcfce7', color: '#166534' }}>
-                                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#166534' }} /> {t('available')}
+                                            <div style={{ ...styles.statusBadge, backgroundColor: '#E3EEF9', color: '#14497F' }}>
+                                                <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#14497F' }} /> {t('available')}
                                             </div>
                                         )}
 
@@ -276,7 +276,7 @@ const People = () => {
                                             const upcoming = getUpcomingBlockouts(person.blockoutDates);
                                             if (upcoming.length > 0) {
                                                 return (
-                                                    <div style={{ marginTop: '8px', fontSize: '11px', color: '#64748b' }}>
+                                                    <div style={{ marginTop: '8px', fontSize: '11px', color: '#566075' }}>
                                                         <div style={{ fontWeight: '600', marginBottom: '4px' }}>{t('upcomingAbsences')}</div>
                                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                                                             {upcoming.map((range, idx) => (
@@ -320,16 +320,16 @@ const styles = {
     input: {
         padding: '10px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         fontSize: '14px',
         outline: 'none',
     },
     btnSecondary: {
         padding: '10px 20px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         backgroundColor: 'white',
-        color: '#475569',
+        color: '#3E4960',
         fontWeight: '600',
         cursor: 'pointer',
     },
@@ -340,14 +340,14 @@ const styles = {
     th: {
         textAlign: 'left',
         padding: '12px',
-        borderBottom: '2px solid #f1f5f9',
-        color: '#64748b',
+        borderBottom: '2px solid #EEF1F6',
+        color: '#566075',
         fontSize: '12px',
         textTransform: 'uppercase',
         letterSpacing: '0.05em',
     },
     tr: {
-        borderBottom: '1px solid #f1f5f9',
+        borderBottom: '1px solid #EEF1F6',
     },
     td: {
         padding: '16px 12px',
@@ -357,8 +357,8 @@ const styles = {
         width: '32px',
         height: '32px',
         borderRadius: '50%',
-        backgroundColor: '#eff6ff',
-        color: '#007bff',
+        backgroundColor: '#E3EEF9',
+        color: '#1F6FB8',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -380,7 +380,7 @@ const styles = {
     btnDelete: {
         background: 'none',
         border: 'none',
-        color: '#ef4444',
+        color: '#B3262E',
         cursor: 'pointer',
         padding: '8px',
         borderRadius: '6px',
@@ -389,7 +389,7 @@ const styles = {
         justifyContent: 'center',
         transition: 'background-color 0.2s',
         ':hover': {
-            backgroundColor: '#fee2e2'
+            backgroundColor: '#F6DDDF'
         }
     }
 };

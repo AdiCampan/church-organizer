@@ -105,9 +105,9 @@ const Announcements = () => {
 
     const getIcon = (type) => {
         switch (type) {
-            case 'alert': return <AlertTriangle size={18} color="#ef4444" />;
-            case 'important': return <Bell size={18} color="#f59e0b" />;
-            default: return <Info size={18} color="#3b82f6" />;
+            case 'alert': return <AlertTriangle size={18} color="#B3262E" />;
+            case 'important': return <Bell size={18} color="#B7791F" />;
+            default: return <Info size={18} color="#1F6FB8" />;
         }
     };
 
@@ -124,7 +124,7 @@ const Announcements = () => {
             <div style={styles.header}>
                 <div>
                     <h1>{t('wallTitle')}</h1>
-                    <p style={{ color: '#64748b' }}>{t('wallDescription')}</p>
+                    <p style={{ color: '#566075' }}>{t('wallDescription')}</p>
                 </div>
                 <button className="btn-primary" onClick={() => setShowAddModal(true)} style={styles.addBtn}>
                     <Plus size={18} /> {t('newAnnouncement')}
@@ -137,8 +137,8 @@ const Announcements = () => {
                 ) : posts.length === 0 ? (
 
                     <div className="card" style={styles.emptyCard}>
-                        <Megaphone size={40} color="#e2e8f0" />
-                        <p style={{ color: '#94a3b8', marginTop: '12px' }}>{t('noAnnouncementsWall')}</p>
+                        <Megaphone size={40} color="#DDE2EA" />
+                        <p style={{ color: '#6B7588', marginTop: '12px' }}>{t('noAnnouncementsWall')}</p>
                     </div>
 
                 ) : (
@@ -271,28 +271,28 @@ const styles = {
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' },
     addBtn: { display: 'flex', alignItems: 'center', gap: '8px' },
     feed: { maxWidth: '800px', display: 'flex', flexDirection: 'column', gap: '20px' },
-    emptyCard: { textAlign: 'center', padding: '60px', border: '2px dashed #e2e8f0' },
+    emptyCard: { textAlign: 'center', padding: '60px', border: '2px dashed #DDE2EA' },
     postCard: { padding: '24px' },
     postHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' },
     postMeta: { display: 'flex', gap: '16px' },
-    typeIcon: { width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-    postTitle: { margin: 0, fontSize: '18px', fontWeight: '700', color: '#1e293b' },
-    postSubMeta: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', fontSize: '12px', color: '#64748b' },
-    teamTag: { display: 'flex', alignItems: 'center', gap: '4px', color: '#3b82f6', fontWeight: '600', backgroundColor: '#eff6ff', padding: '2px 8px', borderRadius: '4px' },
-    dot: { color: '#cbd5e1' },
-    postContent: { fontSize: '15px', color: '#475569', lineHeight: '1.6', whiteSpace: 'pre-wrap' },
-    postDetails: { marginTop: '12px', padding: '12px', backgroundColor: '#f8fafc', borderRadius: '8px', fontSize: '14px', color: '#64748b', whiteSpace: 'pre-wrap' },
-    deleteBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444' },
-    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' },
+    typeIcon: { width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#F7F9FC', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+    postTitle: { margin: 0, fontSize: '18px', fontWeight: '700', color: '#1D2230' },
+    postSubMeta: { display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', fontSize: '12px', color: '#566075' },
+    teamTag: { display: 'flex', alignItems: 'center', gap: '4px', color: '#1F6FB8', fontWeight: '600', backgroundColor: '#E3EEF9', padding: '2px 8px', borderRadius: '4px' },
+    dot: { color: '#C5CCD8' },
+    postContent: { fontSize: '15px', color: '#3E4960', lineHeight: '1.6', whiteSpace: 'pre-wrap' },
+    postDetails: { marginTop: '12px', padding: '12px', backgroundColor: '#F7F9FC', borderRadius: '8px', fontSize: '14px', color: '#566075', whiteSpace: 'pre-wrap' },
+    deleteBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#B3262E' },
+    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#566075' },
 
     modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 },
     modal: { width: '90%', maxWidth: '600px', padding: '32px' },
     modalHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' },
-    closeBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' },
+    closeBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#566075' },
     form: { display: 'flex', flexDirection: 'column', gap: '20px' },
     formRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' },
     inputGroup: { display: 'flex', flexDirection: 'column', gap: '8px' },
-    input: { padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0', outline: 'none', fontSize: '14px' },
+    input: { padding: '12px', borderRadius: '10px', border: '1px solid #DDE2EA', outline: 'none', fontSize: '14px' },
     modalFooter: { marginTop: '12px', display: 'flex', justifyContent: 'flex-end' },
     sendBtn: { display: 'flex', alignItems: 'center', gap: '8px' }
 };

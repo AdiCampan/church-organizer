@@ -113,7 +113,7 @@ const SongSearchSelect = ({
     return (
         <div ref={containerRef} style={styles.container}>
             <div style={styles.inputWrap}>
-                <Search size={14} color="#94a3b8" style={styles.searchIcon} />
+                <Search size={14} color="#6B7588" style={styles.searchIcon} />
                 <input
                     type="text"
                     value={inputValue}
@@ -147,7 +147,7 @@ const SongSearchSelect = ({
 
             {selectedSong && !isOpen && (
                 <div style={styles.selectedBadge}>
-                    <Music size={12} color="#007bff" />
+                    <Music size={12} color="#1F6FB8" />
                     <span style={styles.selectedText}>
                         {selectedSong.title}
                         {selectedSong.artist ? ` · ${selectedSong.artist}` : ''}
@@ -230,7 +230,7 @@ const styles = {
         width: '100%',
         padding: '10px 34px 10px 32px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         fontSize: '13px',
         outline: 'none',
         backgroundColor: 'white',
@@ -241,7 +241,7 @@ const styles = {
         right: '8px',
         background: 'none',
         border: 'none',
-        color: '#94a3b8',
+        color: '#6B7588',
         cursor: 'pointer',
         padding: '4px',
         display: 'flex',
@@ -253,8 +253,8 @@ const styles = {
         gap: '6px',
         padding: '6px 10px',
         borderRadius: '8px',
-        backgroundColor: '#eff6ff',
-        color: '#1e293b',
+        backgroundColor: '#E3EEF9',
+        color: '#1D2230',
         fontSize: '12px',
         fontWeight: '600',
     },
@@ -269,7 +269,7 @@ const styles = {
         padding: '4px',
         maxHeight: '180px',
         overflowY: 'auto',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         borderRadius: '8px',
         backgroundColor: 'white',
         boxShadow: '0 8px 20px rgba(15, 23, 42, 0.08)',
@@ -286,10 +286,10 @@ const styles = {
         display: 'flex',
         flexDirection: 'column',
         gap: '2px',
-        color: '#1e293b',
+        color: '#1D2230',
     },
     optionActive: {
-        backgroundColor: '#eff6ff',
+        backgroundColor: '#E3EEF9',
     },
     optionTitle: {
         fontSize: '13px',
@@ -297,12 +297,12 @@ const styles = {
     },
     optionArtist: {
         fontSize: '11px',
-        color: '#64748b',
+        color: '#566075',
     },
     emptyState: {
         padding: '10px',
         fontSize: '12px',
-        color: '#94a3b8',
+        color: '#6B7588',
         textAlign: 'center',
     },
 };

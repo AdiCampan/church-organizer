@@ -38,17 +38,17 @@ const Settings = () => {
                 return (
                     <div style={styles.supportContainer}>
                         <h3 style={{ marginBottom: '16px' }}>{t('techSupport')}</h3>
-                        <p style={{ color: '#64748b', marginBottom: '24px' }}>{t('supportDescription')}</p>
+                        <p style={{ color: '#566075', marginBottom: '24px' }}>{t('supportDescription')}</p>
 
                         <div style={styles.supportInfo}>
                             <div style={styles.supportItem}>
                                 <strong>{t('version')}:</strong> <span>1.0.5</span>
                             </div>
                             <div style={styles.supportItem}>
-                                <strong>{t('contactEmail')}:</strong> <a href="mailto:adicampan1974@gmail.com" style={{ color: '#3b82f6' }}>adicampan1974@gmail.com</a>
+                                <strong>{t('contactEmail')}:</strong> <a href="mailto:adicampan1974@gmail.com" style={{ color: '#1F6FB8' }}>adicampan1974@gmail.com</a>
                             </div>
                             <div style={styles.supportItem}>
-                                <strong>{t('contactPhone')}:</strong> <a href="tel:+34 637951683" style={{ color: '#3b82f6' }}>+34637951683</a>
+                                <strong>{t('contactPhone')}:</strong> <a href="tel:+34 637951683" style={{ color: '#1F6FB8' }}>+34637951683</a>
                             </div>
                         </div>
                     </div>
@@ -71,8 +71,8 @@ const Settings = () => {
                             onClick={() => setActiveTab(tab.id)}
                             style={{
                                 ...styles.navItem,
-                                backgroundColor: activeTab === tab.id ? '#eff6ff' : 'transparent',
-                                color: activeTab === tab.id ? '#3b82f6' : '#64748b'
+                                backgroundColor: activeTab === tab.id ? '#E3EEF9' : 'transparent',
+                                color: activeTab === tab.id ? '#1F6FB8' : '#566075'
                             }}
                         >
                             {tab.icon}
@@ -94,11 +94,11 @@ const styles = {
     sidebar: { width: '240px', flexShrink: 0 },
     nav: { display: 'flex', flexDirection: 'column', gap: '4px' },
     navItem: { display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontSize: '14px', fontWeight: '500', textAlign: 'left', transition: 'all 0.2s' },
-    content: { flex: 1, backgroundColor: '#f8fafc', padding: '32px', borderRadius: '16px', minHeight: '80vh' },
-    placeholder: { color: '#94a3b8', fontStyle: 'italic', textAlign: 'center', marginTop: '40px' },
-    supportContainer: { backgroundColor: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0' },
+    content: { flex: 1, backgroundColor: '#F7F9FC', padding: '32px', borderRadius: '16px', minHeight: '80vh' },
+    placeholder: { color: '#6B7588', fontStyle: 'italic', textAlign: 'center', marginTop: '40px' },
+    supportContainer: { backgroundColor: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #DDE2EA' },
     supportInfo: { display: 'flex', flexDirection: 'column', gap: '12px' },
-    supportItem: { display: 'flex', gap: '8px', fontSize: '15px', color: '#1e293b' }
+    supportItem: { display: 'flex', gap: '8px', fontSize: '15px', color: '#1D2230' }
 };
 
 export default Settings;

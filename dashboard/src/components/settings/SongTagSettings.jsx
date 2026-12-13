@@ -137,13 +137,13 @@ const SongTagSettings = () => {
                 }}>
                     <Tag size={isChild ? 12 : 16} />
                 </div>
-                <span style={{ fontWeight: isChild ? '400' : '500', color: '#334155', fontSize: isChild ? '14px' : '16px' }}>{tag.name}</span>
+                <span style={{ fontWeight: isChild ? '400' : '500', color: '#2B3345', fontSize: isChild ? '14px' : '16px' }}>{tag.name}</span>
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
                 <button onClick={(e) => handleEditTag(e, tag)} style={styles.iconBtn}>
                     <Edit2 size={16} />
                 </button>
-                <button onClick={(e) => handleDeleteTag(e, tag.id)} style={{ ...styles.iconBtn, color: '#ef4444' }}>
+                <button onClick={(e) => handleDeleteTag(e, tag.id)} style={{ ...styles.iconBtn, color: '#B3262E' }}>
                     <Trash2 size={16} />
                 </button>
             </div>
@@ -155,7 +155,7 @@ const SongTagSettings = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                 <div>
                     <h2 style={{ fontSize: '18px', margin: 0 }}>{t('songTagsTitle')}</h2>
-                    <p style={{ color: '#64748b', fontSize: '14px', marginTop: '4px' }}>{t('songTagDescription')}</p>
+                    <p style={{ color: '#566075', fontSize: '14px', marginTop: '4px' }}>{t('songTagDescription')}</p>
                 </div>
 
                 {!showForm && !editingTag && (
@@ -202,7 +202,7 @@ const SongTagSettings = () => {
                                             borderRadius: '50%',
                                             backgroundColor: color,
                                             cursor: 'pointer',
-                                            border: (editingTag ? editingTag.color : newTag.color) === color ? '2px solid #1e293b' : '2px solid transparent',
+                                            border: (editingTag ? editingTag.color : newTag.color) === color ? '2px solid #1D2230' : '2px solid transparent',
                                             boxShadow: (editingTag ? editingTag.color : newTag.color) === color ? '0 0 0 2px white' : 'none',
                                         }}
                                     />
@@ -222,7 +222,7 @@ const SongTagSettings = () => {
                                         <option key={option.id} value={option.id}>{option.name}</option>
                                     ))}
                                 </select>
-                                <span style={{ fontSize: '12px', color: '#94a3b8' }}>{t('parentTagHint')}</span>
+                                <span style={{ fontSize: '12px', color: '#6B7588' }}>{t('parentTagHint')}</span>
                             </div>
                         )}
                         <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
@@ -249,7 +249,7 @@ const SongTagSettings = () => {
                     </div>
                 ))}
                 {tags.length === 0 && !showForm && (
-                    <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', color: '#94a3b8', fontStyle: 'italic' }}>
+                    <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', color: '#6B7588', fontStyle: 'italic' }}>
                         {t('noTags')}
                     </div>
                 )}
@@ -260,10 +260,10 @@ const SongTagSettings = () => {
 
 const styles = {
     inputGroup: { display: 'flex', flexDirection: 'column', gap: '6px' },
-    input: { padding: '8px 12px', borderRadius: '6px', border: '1px solid #e2e8f0', fontSize: '14px', outline: 'none' },
-    btnSecondary: { padding: '8px 16px', backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '6px', cursor: 'pointer', color: '#64748b', fontWeight: '500' },
-    childRow: { marginLeft: '16px', paddingLeft: '12px', borderLeft: '2px solid #e2e8f0' },
-    iconBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: '4px', borderRadius: '4px', transition: 'background 0.2s', display: 'flex', alignItems: 'center' },
+    input: { padding: '8px 12px', borderRadius: '6px', border: '1px solid #DDE2EA', fontSize: '14px', outline: 'none' },
+    btnSecondary: { padding: '8px 16px', backgroundColor: 'white', border: '1px solid #DDE2EA', borderRadius: '6px', cursor: 'pointer', color: '#566075', fontWeight: '500' },
+    childRow: { marginLeft: '16px', paddingLeft: '12px', borderLeft: '2px solid #DDE2EA' },
+    iconBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#6B7588', padding: '4px', borderRadius: '4px', transition: 'background 0.2s', display: 'flex', alignItems: 'center' },
 };
 
 export default SongTagSettings;

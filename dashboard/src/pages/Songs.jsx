@@ -231,8 +231,8 @@ const Songs = () => {
                 ...styles.tagFilterBtn,
                 ...(isSubtag ? styles.subtagFilterBtn : {}),
                 backgroundColor: selectedTagFilters.includes(tag.id) ? tag.color : 'white',
-                color: selectedTagFilters.includes(tag.id) ? 'white' : '#64748b',
-                borderColor: selectedTagFilters.includes(tag.id) ? tag.color : '#e2e8f0'
+                color: selectedTagFilters.includes(tag.id) ? 'white' : '#566075',
+                borderColor: selectedTagFilters.includes(tag.id) ? tag.color : '#DDE2EA'
             }}
         >
             {tag.name}
@@ -419,7 +419,7 @@ const Songs = () => {
             <div style={styles.header}>
                 <div>
                     <h1>{t('repertoire')}</h1>
-                    <p style={{ color: '#64748b' }}>{t('songsDescription')}</p>
+                    <p style={{ color: '#566075' }}>{t('songsDescription')}</p>
                 </div>
                 <button className="btn-primary" onClick={openNewSong} style={styles.addBtn}>
                     <Plus size={18} /> {t('newSong')}
@@ -428,7 +428,7 @@ const Songs = () => {
 
             <div style={styles.searchContainer}>
                 <div style={styles.searchBox}>
-                    <Search size={20} color="#94a3b8" />
+                    <Search size={20} color="#6B7588" />
                     <input
                         type="text"
                         placeholder={t('searchByTitle')}
@@ -491,7 +491,7 @@ const Songs = () => {
                         >
                             <div style={styles.songMain}>
                                 <div style={styles.musicIcon}>
-                                    <Music size={20} color="#94a3b8" />
+                                    <Music size={20} color="#6B7588" />
                                 </div>
                                 <div style={{ flex: 1, overflow: 'hidden' }}>
                                     <button
@@ -503,7 +503,7 @@ const Songs = () => {
                                         {song.title}
                                     </button>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px', flexWrap: 'wrap' }}>
-                                        <p style={{ margin: 0, fontSize: '12px', color: '#64748b' }}>
+                                        <p style={{ margin: 0, fontSize: '12px', color: '#566075' }}>
                                             {song.artist && `${song.artist} • `}{arrangement.key}
                                             {arrangement.bpm && ` • BPM: ${arrangement.bpm}`}
                                             {arrangement.meter && ` • ${arrangement.meter}`}
@@ -566,7 +566,7 @@ const Songs = () => {
                                         event.stopPropagation();
                                         openEditSong(song);
                                     }}
-                                    style={{ ...styles.iconBtn, color: '#64748b' }}
+                                    style={{ ...styles.iconBtn, color: '#566075' }}
                                     aria-label={t('edit')}
                                     title={t('edit')}
                                 >
@@ -575,9 +575,9 @@ const Songs = () => {
                                 <button
                                     type="button"
                                     onClick={(e) => { e.stopPropagation(); handleDelete(song.id); }}
-                                    style={{ ...styles.iconBtn, color: '#ced4da' }}
-                                    onMouseEnter={(e) => { e.currentTarget.style.color = '#ef4444'; }}
-                                    onMouseLeave={(e) => { e.currentTarget.style.color = '#ced4da'; }}
+                                    style={{ ...styles.iconBtn, color: '#DDE2EA' }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.color = '#B3262E'; }}
+                                    onMouseLeave={(e) => { e.currentTarget.style.color = '#DDE2EA'; }}
                                 >
                                     <Trash2 size={16} />
                                 </button>
@@ -588,7 +588,7 @@ const Songs = () => {
             </div>
 
             {filteredSongs.length === 0 && !loading && (
-                <p style={{ color: '#64748b', marginTop: '8px' }}>{t('noSongsFound')}</p>
+                <p style={{ color: '#566075', marginTop: '8px' }}>{t('noSongsFound')}</p>
             )}
 
             {hasMore && !needsFullSongCatalog({ searchTerm, tagFilters: selectedTagFilters, usageFilter }) && (
@@ -672,15 +672,15 @@ const Songs = () => {
                                             style={{
                                                 ...styles.tagSelectBtn,
                                                 backgroundColor: formData.tags?.includes(tag.id) ? tag.color : 'white',
-                                                color: formData.tags?.includes(tag.id) ? 'white' : '#64748b',
-                                                borderColor: formData.tags?.includes(tag.id) ? tag.color : '#e2e8f0'
+                                                color: formData.tags?.includes(tag.id) ? 'white' : '#566075',
+                                                borderColor: formData.tags?.includes(tag.id) ? tag.color : '#DDE2EA'
                                             }}
                                         >
                                             {getTagLabel(availableTags, tag.id)}
                                         </button>
                                     ))}
                                     {availableTags.length === 0 && (
-                                        <p style={{ fontSize: '12px', color: '#94a3b8', fontStyle: 'italic' }}>{t('noTags')}</p>
+                                        <p style={{ fontSize: '12px', color: '#6B7588', fontStyle: 'italic' }}>{t('noTags')}</p>
                                     )}
                                 </div>
                             </div>
@@ -885,40 +885,40 @@ const styles = {
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' },
     addBtn: { display: 'flex', alignItems: 'center', gap: '8px' },
     searchContainer: { marginBottom: '32px', display: 'flex', flexDirection: 'column', gap: '16px' },
-    searchBox: { display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: 'white', padding: '12px 20px', borderRadius: '12px', border: '1px solid #e2e8f0', width: '100%', maxWidth: '500px' },
+    searchBox: { display: 'flex', alignItems: 'center', gap: '12px', backgroundColor: 'white', padding: '12px 20px', borderRadius: '12px', border: '1px solid #DDE2EA', width: '100%', maxWidth: '500px' },
     searchInput: { border: 'none', outline: 'none', width: '100%', fontSize: '14px' },
     tagFilterGroups: { display: 'flex', flexDirection: 'column', gap: '8px' },
     tagFilters: { display: 'flex', flexWrap: 'wrap', gap: '8px' },
-    subtagFilters: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingLeft: '12px', borderLeft: '2px solid #e2e8f0' },
-    subtagLabel: { fontSize: '11px', fontWeight: '700', color: '#94a3b8', textTransform: 'uppercase' },
+    subtagFilters: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingLeft: '12px', borderLeft: '2px solid #DDE2EA' },
+    subtagLabel: { fontSize: '11px', fontWeight: '700', color: '#6B7588', textTransform: 'uppercase' },
     subtagFilterBtn: { padding: '4px 10px', fontSize: '11px' },
     tagFilterBtn: { padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', border: '1px solid', cursor: 'pointer', transition: 'all 0.2s' },
-    clearFilterBtn: { background: 'none', border: 'none', color: '#007bff', fontSize: '12px', fontWeight: '600', cursor: 'pointer', padding: '6px' },
+    clearFilterBtn: { background: 'none', border: 'none', color: '#1F6FB8', fontSize: '12px', fontWeight: '600', cursor: 'pointer', padding: '6px' },
     songsGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' },
     songCard: { padding: '12px 16px', transition: 'all 0.2s' },
     titleButton: { margin: 0, padding: 0, border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', fontSize: '15px', fontWeight: '700', color: 'inherit', width: '100%', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
-    usageFilterRow: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: '600', color: '#64748b' },
-    usageSelect: { padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', border: '1px solid #e2e8f0', backgroundColor: 'white', color: '#334155' },
+    usageFilterRow: { display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', fontWeight: '600', color: '#566075' },
+    usageSelect: { padding: '6px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '600', border: '1px solid #DDE2EA', backgroundColor: 'white', color: '#2B3345' },
     usageBlock: { marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '4px' },
     usageCounts: { display: 'flex', flexWrap: 'wrap', gap: '6px' },
-    usageChip: { fontSize: '11px', fontWeight: '600', color: '#334155', backgroundColor: '#f1f5f9', borderRadius: '999px', padding: '2px 8px' },
-    usageDates: { margin: 0, fontSize: '11px', color: '#64748b', lineHeight: 1.4 },
+    usageChip: { fontSize: '11px', fontWeight: '600', color: '#2B3345', backgroundColor: '#EEF1F6', borderRadius: '999px', padding: '2px 8px' },
+    usageDates: { margin: 0, fontSize: '11px', color: '#566075', lineHeight: 1.4 },
     songMain: { display: 'flex', alignItems: 'center', gap: '12px' },
     musicIcon: { width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.6 },
     iconBtn: { background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' },
-    miniLink: { color: '#007bff', background: '#eff6ff', width: '22px', height: '22px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' },
+    miniLink: { color: '#1F6FB8', background: '#E3EEF9', width: '22px', height: '22px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' },
     tagBadge: { padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: '700', textTransform: 'uppercase' },
     tagSelectBtn: { padding: '6px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', border: '1px solid', cursor: 'pointer', transition: 'all 0.2s' },
     modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 },
     modal: { width: '90%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto', padding: '32px' },
     modalHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' },
-    closeBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#64748b' },
+    closeBtn: { background: 'none', border: 'none', cursor: 'pointer', color: '#566075' },
     form: { display: 'flex', flexDirection: 'column', gap: '16px' },
     formRow: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' },
     inputGroup: { display: 'flex', flexDirection: 'column', gap: '8px' },
-    input: { padding: '12px', borderRadius: '10px', border: '1px solid #e2e8f0', outline: 'none', fontSize: '14px' },
-    sectionDivider: { borderTop: '1px solid #f1f5f9', position: 'relative', textAlign: 'center' },
-    dividerText: { position: 'absolute', top: '-10px', left: '50%', transform: 'translateX(-50%)', backgroundColor: 'white', padding: '0 12px', fontSize: '11px', color: '#94a3b8', fontWeight: '700', textTransform: 'uppercase' },
+    input: { padding: '12px', borderRadius: '10px', border: '1px solid #DDE2EA', outline: 'none', fontSize: '14px' },
+    sectionDivider: { borderTop: '1px solid #EEF1F6', position: 'relative', textAlign: 'center' },
+    dividerText: { position: 'absolute', top: '-10px', left: '50%', transform: 'translateX(-50%)', backgroundColor: 'white', padding: '0 12px', fontSize: '11px', color: '#6B7588', fontWeight: '700', textTransform: 'uppercase' },
     arrangementTabs: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' },
     arrangementTab: {
         display: 'inline-flex',
@@ -926,17 +926,17 @@ const styles = {
         gap: '6px',
         padding: '8px 12px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         backgroundColor: 'white',
-        color: '#64748b',
+        color: '#566075',
         fontSize: '12px',
         fontWeight: '600',
         cursor: 'pointer',
     },
     arrangementTabActive: {
-        backgroundColor: '#eff6ff',
-        borderColor: '#007bff',
-        color: '#007bff',
+        backgroundColor: '#E3EEF9',
+        borderColor: '#1F6FB8',
+        color: '#1F6FB8',
     },
     addArrangementBtn: {
         display: 'inline-flex',
@@ -944,9 +944,9 @@ const styles = {
         gap: '4px',
         padding: '8px 12px',
         borderRadius: '8px',
-        border: '1px dashed #cbd5e1',
+        border: '1px dashed #C5CCD8',
         backgroundColor: 'transparent',
-        color: '#007bff',
+        color: '#1F6FB8',
         fontSize: '12px',
         fontWeight: '600',
         cursor: 'pointer',
@@ -957,8 +957,8 @@ const styles = {
         gap: '16px',
         padding: '16px',
         borderRadius: '12px',
-        backgroundColor: '#f8fafc',
-        border: '1px solid #e2e8f0',
+        backgroundColor: '#F7F9FC',
+        border: '1px solid #DDE2EA',
     },
     arrangementActions: {
         display: 'flex',
@@ -971,9 +971,9 @@ const styles = {
         gap: '6px',
         padding: '8px 12px',
         borderRadius: '8px',
-        border: '1px solid #e2e8f0',
+        border: '1px solid #DDE2EA',
         backgroundColor: 'white',
-        color: '#475569',
+        color: '#3E4960',
         fontSize: '12px',
         fontWeight: '600',
         cursor: 'pointer',
@@ -984,19 +984,19 @@ const styles = {
         gap: '6px',
         padding: '8px 12px',
         borderRadius: '8px',
-        border: '1px solid #fecaca',
-        backgroundColor: '#fef2f2',
-        color: '#dc2626',
+        border: '1px solid #EBC3C6',
+        backgroundColor: '#FBEFF0',
+        color: '#B3262E',
         fontSize: '12px',
         fontWeight: '600',
         cursor: 'pointer',
     },
     uploadGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' },
-    fileBox: { border: '2px dashed #e2e8f0', borderRadius: '12px', padding: '16px', alignItems: 'center', display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: 'white' },
-    fileLabel: { cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', color: '#007bff' },
-    fileName: { fontSize: '12px', color: '#64748b', textAlign: 'center' },
-    progress: { width: '100%', height: '4px', backgroundColor: '#f1f5f9', borderRadius: '2px', overflow: 'hidden' },
-    progressFill: { height: '100%', backgroundColor: '#007bff' },
+    fileBox: { border: '2px dashed #DDE2EA', borderRadius: '12px', padding: '16px', alignItems: 'center', display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: 'white' },
+    fileLabel: { cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', color: '#1F6FB8' },
+    fileName: { fontSize: '12px', color: '#566075', textAlign: 'center' },
+    progress: { width: '100%', height: '4px', backgroundColor: '#EEF1F6', borderRadius: '2px', overflow: 'hidden' },
+    progressFill: { height: '100%', backgroundColor: '#1F6FB8' },
     modalFooter: { marginTop: '24px', display: 'flex', justifyContent: 'flex-end' }
 };
 

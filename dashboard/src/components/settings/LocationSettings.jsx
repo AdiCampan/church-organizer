@@ -98,8 +98,8 @@ const LocationSettings = () => {
                             />
                         </div>
                         <div style={styles.actions}>
-                            <button onClick={handleAdd} style={{ ...styles.actionBtn, color: '#166534' }}><Check size={18} /></button>
-                            <button onClick={() => setIsAdding(false)} style={{ ...styles.actionBtn, color: '#ef4444' }}><X size={18} /></button>
+                            <button onClick={handleAdd} style={{ ...styles.actionBtn, color: '#14497F' }}><Check size={18} /></button>
+                            <button onClick={() => setIsAdding(false)} style={{ ...styles.actionBtn, color: '#B3262E' }}><X size={18} /></button>
                         </div>
                     </div>
                 )}
@@ -123,21 +123,21 @@ const LocationSettings = () => {
                                     />
                                 </div>
                                 <div style={styles.actions}>
-                                    <button onClick={() => handleUpdate(location.id)} style={{ ...styles.actionBtn, color: '#166534' }}><Check size={18} /></button>
-                                    <button onClick={() => setEditingId(null)} style={{ ...styles.actionBtn, color: '#ef4444' }}><X size={18} /></button>
+                                    <button onClick={() => handleUpdate(location.id)} style={{ ...styles.actionBtn, color: '#14497F' }}><Check size={18} /></button>
+                                    <button onClick={() => setEditingId(null)} style={{ ...styles.actionBtn, color: '#B3262E' }}><X size={18} /></button>
                                 </div>
                             </>
                         ) : (
                             <>
                                 <div style={{ flex: 1 }}>
-                                    <div style={{ fontWeight: '600', fontSize: '14px', color: '#1e293b' }}>{location.name}</div>
+                                    <div style={{ fontWeight: '600', fontSize: '14px', color: '#1D2230' }}>{location.name}</div>
                                     {location.address && (
-                                        <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>{location.address}</div>
+                                        <div style={{ fontSize: '12px', color: '#566075', marginTop: '4px' }}>{location.address}</div>
                                     )}
                                 </div>
                                 <div style={styles.actions}>
                                     <button onClick={() => startEdit(location)} style={styles.actionBtn}><Edit2 size={16} /></button>
-                                    <button onClick={() => handleDelete(location.id)} style={{ ...styles.actionBtn, color: '#ef4444' }}><Trash2 size={16} /></button>
+                                    <button onClick={() => handleDelete(location.id)} style={{ ...styles.actionBtn, color: '#B3262E' }}><Trash2 size={16} /></button>
                                 </div>
                             </>
                         )}
@@ -145,7 +145,7 @@ const LocationSettings = () => {
                 ))}
 
                 {!loading && locations.length === 0 && !isAdding && (
-                    <p style={{ color: '#94a3b8', fontStyle: 'italic', padding: '20px', textAlign: 'center' }}>
+                    <p style={{ color: '#6B7588', fontStyle: 'italic', padding: '20px', textAlign: 'center' }}>
                         {t('noLocations')}
                     </p>
                 )}
@@ -157,12 +157,12 @@ const LocationSettings = () => {
 const styles = {
     container: { maxWidth: '800px' },
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' },
-    addBtn: { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', backgroundColor: '#eff6ff', color: '#3b82f6', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
+    addBtn: { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', backgroundColor: '#E3EEF9', color: '#1F6FB8', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' },
     list: { display: 'flex', flexDirection: 'column', gap: '12px' },
-    row: { display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' },
-    input: { flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none' },
+    row: { display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: 'white', border: '1px solid #DDE2EA', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' },
+    input: { flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #C5CCD8', fontSize: '14px', outline: 'none' },
     actions: { display: 'flex', gap: '8px' },
-    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#64748b' }
+    actionBtn: { background: 'none', border: 'none', cursor: 'pointer', padding: '4px', color: '#566075' }
 };
 
 export default LocationSettings;

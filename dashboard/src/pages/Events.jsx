@@ -4,6 +4,9 @@ import { collection, getDocs, query, orderBy, Timestamp, deleteDoc, doc, updateD
 import { Calendar as CalendarIcon, Plus, Clock, MapPin, Trash2, Edit2, Users, Music, ChevronDown, ChevronUp, CheckCircle, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../useLanguage';
+import { StitchRow } from '../design/Motif.jsx';
+import { loadEventTallies } from '../services/loadEventTallies';
+import { describeTally } from '../utils/eventTallies';
 
 const getWeekRanges = (baseDate = new Date()) => {
     const ranges = [];
@@ -75,6 +78,16 @@ const Events = () => {
             orderBy('date', 'asc')
         );
     }, [displayedWeekRanges, filterDate]);
+
+    const [tallies, setTallies] = useState({});
+
+    useEffect(() => {
+        let cancelled = false;
+        loadEventTallies(events.map((event) => event.id))
+            .then((result) => { if (!cancelled) setTallies(result); })
+            .catch((err) => console.error('Error loading shift tallies:', err));
+        return () => { cancelled = true; };
+    }, [events]);
 
     const fetchEvents = async () => {
         try {
@@ -172,7 +185,7 @@ const Events = () => {
                 serviceTypeId: editingEvent.serviceTypeId || null,
                 serviceTypeName: selectedType ? selectedType.name : (hasServiceType ? editingEvent.serviceTypeName : null),
                 requiredTeams: selectedType ? (selectedType.requiredTeams || []) : (hasServiceType ? (editingEvent.requiredTeams || []) : []),
-                color: selectedType ? (selectedType.color || '#3b82f6') : (hasServiceType ? (editingEvent.color || '#3b82f6') : '#3b82f6'),
+                color: selectedType ? (selectedType.color || '#1F6FB8') : (hasServiceType ? (editingEvent.color || '#1F6FB8') : '#1F6FB8'),
             });
 
             setEditingEvent(null);
@@ -251,19 +264,19 @@ const Events = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                     <h1>{t('events')}</h1>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'white', padding: '6px 12px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-                        <span style={{ fontSize: '13px', color: '#64748b', fontWeight: '600' }}>{t('filterByDate')}:</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'white', padding: '6px 12px', borderRadius: '10px', border: '1px solid #DDE2EA' }}>
+                        <span style={{ fontSize: '13px', color: '#566075', fontWeight: '600' }}>{t('filterByDate')}:</span>
                         <input
                             type="date"
                             value={filterDate}
                             onChange={(e) => setFilterDate(e.target.value)}
                             className="date-filter-input"
-                            style={{ border: 'none', outline: 'none', fontSize: '14px', color: '#1e293b' }}
+                            style={{ border: 'none', outline: 'none', fontSize: '14px', color: '#1D2230' }}
                         />
                         {filterDate && (
                             <button
                                 onClick={() => setFilterDate('')}
-                                style={{ background: '#f1f5f9', border: 'none', borderRadius: '6px', padding: '2px 8px', fontSize: '12px', cursor: 'pointer', color: '#475569' }}
+                                style={{ background: '#EEF1F6', border: 'none', borderRadius: '6px', padding: '2px 8px', fontSize: '12px', cursor: 'pointer', color: '#3E4960' }}
                             >
                                 {t('showAll')}
                             </button>
@@ -417,7 +430,7 @@ const Events = () => {
                                 {range.end.toLocaleDateString(getLocale(), { day: 'numeric', month: 'short' })}
                             </div>
                             {weekEvents.length === 0 ? (
-                                <p style={{ fontSize: '12px', color: '#94a3b8', textAlign: 'center', marginTop: '10px' }}>{t('noEventsScheduled')}</p>
+                                <p style={{ fontSize: '12px', color: '#6B7588', textAlign: 'center', marginTop: '10px' }}>{t('noEventsScheduled')}</p>
                             ) : (
                                 weekEvents.map(event => (
                                     <React.Fragment key={event.id}>
@@ -435,7 +448,7 @@ const Events = () => {
                                             }}
                                             style={{ cursor: 'pointer' }}
                                         >
-                                            <div className="event-color-strip" style={{ backgroundColor: event.color || '#3b82f6' }}></div>
+                                            <div className="event-color-strip" style={{ backgroundColor: event.color || '#1F6FB8' }}></div>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                                 <div className="event-time-compact">
                                                     <span className="event-day-badge">{event.date.toDate().toLocaleDateString(getLocale(), { weekday: 'short' }).toUpperCase()}</span>
@@ -457,7 +470,7 @@ const Events = () => {
                                                                 formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                                             }, 100);
                                                         }} 
-                                                        style={{ ...styles.btnActionIcon, color: '#64748b' }} 
+                                                        style={{ ...styles.btnActionIcon, color: '#566075' }} 
                                                         title={t('edit')}
                                                     >
                                                         <Edit2 size={16} />
@@ -470,16 +483,24 @@ const Events = () => {
                                                                 fetchEvents(); 
                                                             } 
                                                         }} 
-                                                        style={{ ...styles.btnActionIcon, color: '#ef4444' }} 
+                                                        style={{ ...styles.btnActionIcon, color: '#B3262E' }} 
                                                         title={t('delete')}
                                                     >
                                                         <Trash2 size={16} />
                                                     </button>
                                                 </div>
                                             </div>
-                                            <div style={{ fontSize: '11px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                                            <div style={{ fontSize: '11px', color: '#566075', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
                                                 <MapPin size={10} /> {event.location || t('noLocation')}
                                             </div>
+                                            {tallies[event.id] && (
+                                                <div style={{ marginTop: '8px' }}>
+                                                    <StitchRow
+                                                        tally={tallies[event.id]}
+                                                        label={describeTally(tallies[event.id], { confirmed: t('confirmed'), pending: t('pending'), declined: t('declined') })}
+                                                    />
+                                                </div>
+                                            )}
                                         </div>
                                     </React.Fragment>
                                 ))
@@ -494,10 +515,10 @@ const Events = () => {
 
 const styles = {
     inputGroup: { display: 'flex', flexDirection: 'column', gap: '6px' },
-    input: { padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '14px', outline: 'none' },
-    btnSecondary: { padding: '10px 20px', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: 'white', color: '#475569', fontWeight: '600', cursor: 'pointer' },
+    input: { padding: '10px', borderRadius: '8px', border: '1px solid #DDE2EA', fontSize: '14px', outline: 'none' },
+    btnSecondary: { padding: '10px 20px', borderRadius: '8px', border: '1px solid #DDE2EA', backgroundColor: 'white', color: '#3E4960', fontWeight: '600', cursor: 'pointer' },
     quickAddContainer: { display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '24px' },
-    quickAddBtn: { display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', backgroundColor: 'white', border: '1px solid #e2e8f0', borderRadius: '10px', fontSize: '12px', fontWeight: '700', color: '#1e293b', cursor: 'pointer', transition: 'all 0.2s' },
+    quickAddBtn: { display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 16px', backgroundColor: 'white', border: '1px solid #DDE2EA', borderRadius: '10px', fontSize: '12px', fontWeight: '700', color: '#1D2230', cursor: 'pointer', transition: 'all 0.2s' },
     btnActionIcon: { background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px', borderRadius: '4px', transition: 'background-color 0.2s' }
 };
 

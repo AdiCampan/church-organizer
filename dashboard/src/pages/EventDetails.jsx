@@ -4,6 +4,9 @@ import { db } from '../firebase';
 import { doc, getDoc, collection, query, where, getDocs, addDoc, deleteDoc, onSnapshot, serverTimestamp, updateDoc, setDoc, runTransaction, deleteField } from 'firebase/firestore';
 import { Calendar, Users, Clock, MapPin, UserPlus, Trash2, Edit2, ArrowLeft, CheckCircle, Plus, Music, Eye } from 'lucide-react';
 import { useLanguage } from '../useLanguage';
+import { StatusChip, StitchRow, TeamTile } from '../design/Motif.jsx';
+import { tallyStitches } from '../design/motifs.js';
+import { describeTally } from '../utils/eventTallies';
 import SongPreviewModal from '../components/SongPreviewModal';
 import SongSearchSelect from '../components/SongSearchSelect';
 import { sendAssignmentPushNotification } from '../services/assignmentPush';
@@ -409,7 +412,7 @@ const EventDetails = () => {
                         date: rehearsalDate,
                         serviceTypeId: repetitiiType.id,
                         serviceTypeName: repetitiiType.name,
-                        color: repetitiiType.color || '#64748b',
+                        color: repetitiiType.color || '#566075',
                         locationId: repetitiiType.locationId || null,
                         location: rehearsalLocation,
                         status: 'draft',
@@ -492,8 +495,17 @@ const EventDetails = () => {
                     </div>
 
                 </div>
-                <div style={styles.statusBadge}>
-                    {event.status === 'published' ? t('published') : t('draft')}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                    {assignments.length > 0 && (
+                        <StitchRow
+                            size={14}
+                            tally={tallyStitches(assignments)}
+                            label={describeTally(tallyStitches(assignments), { confirmed: t('confirmed'), pending: t('pending'), declined: t('declined') })}
+                        />
+                    )}
+                    <div style={styles.statusBadge}>
+                        {event.status === 'published' ? t('published') : t('draft')}
+                    </div>
                 </div>
 
             </div>
@@ -502,7 +514,7 @@ const EventDetails = () => {
                 {/* Teams & Scheduling */}
                 <div style={styles.schedulingSection}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                        <Users size={20} color="#64748b" />
+                        <Users size={20} color="#566075" />
                         <h2 style={{ margin: 0 }}>{t('teamsAndPeople')}</h2>
                     </div>
 
@@ -515,12 +527,15 @@ const EventDetails = () => {
                         .map(team => (
                         <div key={team.id} className="card" style={styles.teamCard}>
                             <div style={styles.teamHeader}>
-                                <h3 style={{ margin: 0, fontSize: '16px' }}>{team.name}</h3>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                    <TeamTile team={team} size={36} radius={9} />
+                                    <h3 style={{ margin: 0, fontSize: '17px' }}>{team.name}</h3>
+                                </div>
                                 <div style={{ display: 'flex', gap: '8px' }}>
                                     {assignments.filter(a => a.teamId === team.id && a.status !== 'declined').length > 0 && (
                                         <button
                                             onClick={() => handleCallToRehearsal(team.id)}
-                                            style={{ ...styles.addBtn, backgroundColor: '#f0fdf4', color: '#166534' }}
+                                            style={{ ...styles.addBtn, backgroundColor: '#F1F7FC', color: '#14497F' }}
                                             title={t('callToRehearsal')}
                                         >
                                             <Calendar size={14} /> {t('rehearsal')}
@@ -538,7 +553,7 @@ const EventDetails = () => {
 
                             <div style={styles.assignmentsList}>
                                 {assignments.filter(a => a.teamId === team.id).length === 0 ? (
-                                    <p style={{ fontSize: '13px', color: '#94a3b8', margin: '8px 0' }}>{t('noOneAssigned')}</p>
+                                    <p style={{ fontSize: '13px', color: '#6B7588', margin: '8px 0' }}>{t('noOneAssigned')}</p>
                                 ) : (
 
                                     assignments.filter(a => a.teamId === team.id).map(assignment => (
@@ -551,19 +566,10 @@ const EventDetails = () => {
                                                 </div>
                                             </div>
                                             <div style={styles.assignmentActions}>
-                                                {assignment.status === 'confirmed' ? (
-                                                    <div style={{ ...styles.statusTag, backgroundColor: '#dcfce7', color: '#166534', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                                        <CheckCircle size={10} /> {t('confirmed')}
-                                                    </div>
-                                                ) : assignment.status === 'declined' ? (
-                                                    <div style={{ ...styles.statusTag, backgroundColor: '#fee2e2', color: '#991b1b', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                                        <Users size={10} /> {t('declined')}
-                                                    </div>
-                                                ) : (
-                                                    <span style={{ ...styles.statusTag, backgroundColor: '#f1f5f9', color: '#475569' }}>
-                                                        {t('pending')}
-                                                    </span>
-                                                )}
+                                                <StatusChip
+                                                    status={assignment.status}
+                                                    label={assignment.status === 'confirmed' ? t('confirmed') : assignment.status === 'declined' ? t('declined') : t('pending')}
+                                                />
 
                                                 <button onClick={() => handleRemoveAssignment(assignment.id)} style={styles.deleteBtn}>
                                                     <Trash2 size={14} />
@@ -634,7 +640,7 @@ const EventDetails = () => {
                 <div style={styles.sidePanel}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Clock size={20} color="#64748b" />
+                            <Clock size={20} color="#566075" />
                             <h2 style={{ margin: 0 }}>{t('orderOfService')}</h2>
                         </div>
                         {oos.length > 0 && (() => {
@@ -644,7 +650,7 @@ const EventDetails = () => {
                             const m = totalMin % 60;
                             const display = h > 0 ? `${h}h ${m > 0 ? m + 'min' : ''}` : `${m} min`;
                             return (
-                                <span style={{ fontSize: '13px', fontWeight: '700', color: '#007bff', backgroundColor: '#eff6ff', padding: '4px 10px', borderRadius: '100px' }}>
+                                <span style={{ fontSize: '13px', fontWeight: '700', color: '#1F6FB8', backgroundColor: '#E3EEF9', padding: '4px 10px', borderRadius: '100px' }}>
                                     ⏱ {display} total
                                 </span>
                             );
@@ -655,7 +661,7 @@ const EventDetails = () => {
                     <div className="card" style={{ padding: '0' }}>
                         <div style={styles.oosList}>
                             {oos.length === 0 ? (
-                                <p style={{ color: '#64748b', fontSize: '14px', padding: '24px', textAlign: 'center' }}>{t('noElementsDefined')}</p>
+                                <p style={{ color: '#566075', fontSize: '14px', padding: '24px', textAlign: 'center' }}>{t('noElementsDefined')}</p>
                             ) : (
 
                                 oos.map((item, index) => (
@@ -668,10 +674,10 @@ const EventDetails = () => {
                                         >
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                                 <div style={styles.oosTitleText}>{item.title}</div>
-                                                {item.songId && <Music size={12} color="#007bff" />}
+                                                {item.songId && <Music size={12} color="#1F6FB8" />}
                                             </div>
                                             <div style={styles.oosDurationText}>
-                                                {item.duration && <span style={{ color: '#475569', fontWeight: '600' }}>{item.duration} min</span>}
+                                                {item.duration && <span style={{ color: '#3E4960', fontWeight: '600' }}>{item.duration} min</span>}
 
                                                 {item.songId && (
                                                     <>
@@ -682,7 +688,7 @@ const EventDetails = () => {
                                                                 setPreviewSong(allSongs.find(s => s.id === item.songId));
                                                                 setPreviewArrangementId(item.arrangementId || null);
                                                             }}
-                                                            style={{ color: '#007bff', cursor: 'pointer', textDecoration: 'underline' }}
+                                                            style={{ color: '#1F6FB8', cursor: 'pointer', textDecoration: 'underline' }}
                                                         >
                                                             {getOosSongLabel(item)}
                                                         </span>
@@ -690,7 +696,7 @@ const EventDetails = () => {
                                                 )}
                                             </div>
                                             {item.details && (
-                                                <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px', fontStyle: 'italic' }}>
+                                                <div style={{ fontSize: '12px', color: '#566075', marginTop: '4px', fontStyle: 'italic' }}>
                                                     {item.details}
                                                 </div>
                                             )}
@@ -709,7 +715,7 @@ const EventDetails = () => {
                         </div>
 
                         <form onSubmit={handleAddOOSItem} style={styles.oosAddForm}>
-                            {editingOosId && <div style={{ fontSize: '12px', fontWeight: '700', color: '#007bff', marginBottom: '4px' }}>{t('saving')}...</div>}
+                            {editingOosId && <div style={{ fontSize: '12px', fontWeight: '700', color: '#1F6FB8', marginBottom: '4px' }}>{t('saving')}...</div>}
 
                             <input
                                 type="text"
@@ -761,8 +767,8 @@ const EventDetails = () => {
                                     aria-pressed={newItem.targetTeams.includes('all')}
                                     style={{ 
                                         padding: '4px 10px', borderRadius: '12px', fontSize: '11px', cursor: 'pointer', fontWeight: '600', border: 'none',
-                                        backgroundColor: newItem.targetTeams.includes('all') ? '#007bff' : '#e2e8f0',
-                                        color: newItem.targetTeams.includes('all') ? 'white' : '#475569'
+                                        backgroundColor: newItem.targetTeams.includes('all') ? '#1F6FB8' : '#DDE2EA',
+                                        color: newItem.targetTeams.includes('all') ? 'white' : '#3E4960'
                                     }}>
                                     {t('all')}
                                 </button>
@@ -786,8 +792,8 @@ const EventDetails = () => {
                                             aria-pressed={isSelected}
                                             style={{ 
                                                 padding: '4px 10px', borderRadius: '12px', fontSize: '11px', cursor: 'pointer', fontWeight: '600', border: 'none',
-                                                backgroundColor: isSelected ? '#007bff' : '#e2e8f0',
-                                                color: isSelected ? 'white' : '#475569'
+                                                backgroundColor: isSelected ? '#1F6FB8' : '#DDE2EA',
+                                                color: isSelected ? 'white' : '#3E4960'
                                             }}>
                                             {team.name}
                                         </button>
@@ -813,7 +819,7 @@ const EventDetails = () => {
                                     {editingOosId ? t('save') : t('add')}
                                 </button>
                                 {editingOosId && (
-                                    <button type="button" onClick={handleCancelOOSEdit} style={{ ...styles.cancelBtn, border: '1px solid #e2e8f0', padding: '0 12px' }}>
+                                    <button type="button" onClick={handleCancelOOSEdit} style={{ ...styles.cancelBtn, border: '1px solid #DDE2EA', padding: '0 12px' }}>
                                         {t('cancel')}
                                     </button>
                                 )}
@@ -841,37 +847,37 @@ const EventDetails = () => {
 
 const styles = {
     header: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' },
-    backBtn: { background: 'none', border: 'none', color: '#64748b', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', marginBottom: '16px', fontWeight: '500', padding: 0 },
+    backBtn: { background: 'none', border: 'none', color: '#566075', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', marginBottom: '16px', fontWeight: '500', padding: 0 },
     eventInfo: { flex: 1 },
-    meta: { display: 'flex', gap: '20px', marginTop: '12px', color: '#64748b', fontSize: '14px' },
+    meta: { display: 'flex', gap: '20px', marginTop: '12px', color: '#566075', fontSize: '14px' },
     metaItem: { display: 'flex', alignItems: 'center', gap: '6px' },
-    statusBadge: { backgroundColor: '#f1f5f9', padding: '6px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: '600', color: '#475569' },
+    statusBadge: { backgroundColor: '#EEF1F6', padding: '6px 12px', borderRadius: '100px', fontSize: '12px', fontWeight: '600', color: '#3E4960' },
     content: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' },
     schedulingSection: { display: 'flex', flexDirection: 'column' },
     teamCard: { marginBottom: '16px', padding: '20px' },
     teamHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' },
-    addBtn: { background: '#eff6ff', border: 'none', color: '#007bff', display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' },
+    addBtn: { background: '#E3EEF9', border: 'none', color: '#1F6FB8', display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontSize: '12px' },
     assignmentsList: { display: 'flex', flexDirection: 'column', gap: '8px' },
-    assignmentRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8fafc', padding: '10px 12px', borderRadius: '10px' },
+    assignmentRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#F7F9FC', padding: '10px 12px', borderRadius: '10px' },
     userInfo: { display: 'flex', alignItems: 'center', gap: '12px' },
-    avatar: { width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700', color: '#475569' },
-    userName: { fontWeight: '600', fontSize: '14px', color: '#1e293b' },
-    position: { fontSize: '12px', color: '#64748b' },
+    avatar: { width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#DDE2EA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700', color: '#3E4960' },
+    userName: { fontWeight: '600', fontSize: '14px', color: '#1D2230' },
+    position: { fontSize: '12px', color: '#566075' },
     assignmentActions: { display: 'flex', alignItems: 'center', gap: '12px' },
     statusTag: { fontSize: '10px', fontWeight: '700', padding: '2px 8px', borderRadius: '4px', textTransform: 'uppercase' },
-    deleteBtn: { background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: '4px' },
-    addForm: { marginTop: '16px', padding: '16px', backgroundColor: '#f8fafc', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '12px' },
-    select: { padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '14px', outline: 'none', backgroundColor: 'white' },
-    cancelBtn: { background: 'none', border: 'none', borderRadius: '6px', padding: '0 12px', cursor: 'pointer', fontSize: '13px', color: '#64748b' },
+    deleteBtn: { background: 'none', border: 'none', color: '#C5CCD8', cursor: 'pointer', padding: '4px' },
+    addForm: { marginTop: '16px', padding: '16px', backgroundColor: '#F7F9FC', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '12px' },
+    select: { padding: '10px', borderRadius: '8px', border: '1px solid #DDE2EA', fontSize: '14px', outline: 'none', backgroundColor: 'white' },
+    cancelBtn: { background: 'none', border: 'none', borderRadius: '6px', padding: '0 12px', cursor: 'pointer', fontSize: '13px', color: '#566075' },
     sidePanel: { display: 'flex', flexDirection: 'column' },
     oosList: { display: 'flex', flexDirection: 'column' },
-    oosItem: { display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', borderBottom: '1px solid #f1f5f9' },
-    oosNumber: { width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700', color: '#64748b' },
+    oosItem: { display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', borderBottom: '1px solid #EEF1F6' },
+    oosNumber: { width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#EEF1F6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700', color: '#566075' },
     oosContent: { flex: 1 },
-    oosTitleText: { fontSize: '14px', fontWeight: '600', color: '#1e293b' },
-    oosDurationText: { fontSize: '12px', color: '#94a3b8' },
-    oosAddForm: { padding: '16px', backgroundColor: '#f8fafc', borderBottomLeftRadius: '16px', borderBottomRightRadius: '16px', display: 'flex', flexDirection: 'column', gap: '8px' },
-    oosInput: { padding: '10px 12px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px', outline: 'none', backgroundColor: 'white' }
+    oosTitleText: { fontSize: '14px', fontWeight: '600', color: '#1D2230' },
+    oosDurationText: { fontSize: '12px', color: '#6B7588' },
+    oosAddForm: { padding: '16px', backgroundColor: '#F7F9FC', borderBottomLeftRadius: '16px', borderBottomRightRadius: '16px', display: 'flex', flexDirection: 'column', gap: '8px' },
+    oosInput: { padding: '10px 12px', borderRadius: '8px', border: '1px solid #DDE2EA', fontSize: '13px', outline: 'none', backgroundColor: 'white' }
 };
 
 export default EventDetails;
