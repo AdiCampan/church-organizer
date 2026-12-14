@@ -18,6 +18,7 @@ import Settings from './pages/Settings';
 import { useLanguage } from './useLanguage';
 import { Motif } from './design/Motif.jsx';
 import { PALETTE } from './design/motifs.js';
+import { footerSuffix, footerLine } from './utils/footerText.js';
 
 const APP_VERSION = "1.0.6";
 
@@ -274,7 +275,12 @@ function App() {
           </div>
 
           <footer className="footer">
-            <p>© {new Date().getFullYear()} ChurchTeams. {t('version')} {APP_VERSION}- {t('footerText')}</p>
+            <p>{footerLine({
+              year: new Date().getFullYear(),
+              versionLabel: t('version'),
+              version: APP_VERSION,
+              suffix: footerSuffix(import.meta.env.VITE_FIREBASE_PROJECT_ID, import.meta.env.VITE_FOOTER_TEXT, t('footerText')),
+            })}</p>
           </footer>
         </main>
       </div>
