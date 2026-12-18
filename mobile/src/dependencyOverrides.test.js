@@ -47,3 +47,31 @@ assert.strictEqual(typeof nodeForge.md.sha256.create, "function");
 
 assert.strictEqual(installedVersion("braces"), "3.0.3");
 assert.deepStrictEqual(braces("a/{b,c}", { expand: true }), ["a/b", "a/c"]);
+
+assert.strictEqual(installedVersion("protobufjs"), "7.6.6");
+assert.strictEqual(installedVersion("css-what"), "8.1.0");
+
+const cssSelect = require("css-select");
+const svgGroup = {
+  type: "tag",
+  name: "g",
+  attribs: { id: "g1" },
+  children: [],
+  parent: null,
+  prev: null,
+  next: null,
+};
+const svgRect = {
+  type: "tag",
+  name: "rect",
+  attribs: { class: "x", fill: "red" },
+  children: [],
+  parent: svgGroup,
+  prev: null,
+  next: null,
+};
+svgGroup.children.push(svgRect);
+assert.strictEqual(
+  cssSelect.selectAll("g > rect.x[fill=red]", [svgGroup]).length,
+  1,
+);
